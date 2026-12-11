@@ -1,0 +1,2182 @@
+[
+ {
+  "codigo": "001",
+  "descricao": "A VISTA",
+  "descricao_original": "A VISTA"
+ },
+ {
+  "codigo": "004",
+  "descricao": "10 DIAS",
+  "descricao_original": "10"
+ },
+ {
+  "codigo": "011",
+  "descricao": "15 DIAS",
+  "descricao_original": "15 DIAS"
+ },
+ {
+  "codigo": "012",
+  "descricao": "15/30 DIAS",
+  "descricao_original": "15/30"
+ },
+ {
+  "codigo": "013",
+  "descricao": "15/30/45 DIAS",
+  "descricao_original": "15/30/45"
+ },
+ {
+  "codigo": "014",
+  "descricao": "15/30/45/60 DIAS",
+  "descricao_original": "15/30/45/60"
+ },
+ {
+  "codigo": "021",
+  "descricao": "20 DIAS",
+  "descricao_original": "20"
+ },
+ {
+  "codigo": "023",
+  "descricao": "20/30/40 DIAS",
+  "descricao_original": "20/30/40 DIAS"
+ },
+ {
+  "codigo": "024",
+  "descricao": "20/30/40/50 DIAS",
+  "descricao_original": "20/30/40/50"
+ },
+ {
+  "codigo": "026",
+  "descricao": "20/40 DIAS",
+  "descricao_original": "20/40"
+ },
+ {
+  "codigo": "027",
+  "descricao": "20/40/60 DIAS",
+  "descricao_original": "20/40/60"
+ },
+ {
+  "codigo": "028",
+  "descricao": "20/40/60/80 DIAS",
+  "descricao_original": "20/40/60/80"
+ },
+ {
+  "codigo": "029",
+  "descricao": "21 DIAS",
+  "descricao_original": "21"
+ },
+ {
+  "codigo": "030",
+  "descricao": "28 DIAS",
+  "descricao_original": "28 DIAS"
+ },
+ {
+  "codigo": "031",
+  "descricao": "28/35 DIAS",
+  "descricao_original": "28/35 D"
+ },
+ {
+  "codigo": "032",
+  "descricao": "28/35/42 DIAS",
+  "descricao_original": "28/35/42"
+ },
+ {
+  "codigo": "036",
+  "descricao": "28/56 DIAS",
+  "descricao_original": "28/56"
+ },
+ {
+  "codigo": "037",
+  "descricao": "28/56/84 DIAS",
+  "descricao_original": "28/56/84 DIAS"
+ },
+ {
+  "codigo": "038",
+  "descricao": "30 DIAS",
+  "descricao_original": "30"
+ },
+ {
+  "codigo": "039",
+  "descricao": "30/40 DIAS",
+  "descricao_original": "30/40"
+ },
+ {
+  "codigo": "040",
+  "descricao": "30/40/50 DIAS",
+  "descricao_original": "30/40/50 DD"
+ },
+ {
+  "codigo": "041",
+  "descricao": "30/40/50/60 DIAS",
+  "descricao_original": "30/40/50/60 DIAS"
+ },
+ {
+  "codigo": "042",
+  "descricao": "30/40/50/60/70 DIAS",
+  "descricao_original": "30/40/50/60/70 DIAS"
+ },
+ {
+  "codigo": "044",
+  "descricao": "30/45 DIAS",
+  "descricao_original": "30/45"
+ },
+ {
+  "codigo": "048",
+  "descricao": "30/45/60 DIAS",
+  "descricao_original": "30/45/60"
+ },
+ {
+  "codigo": "049",
+  "descricao": "30/45/60/75 DIAS",
+  "descricao_original": "30/45/60/75"
+ },
+ {
+  "codigo": "050",
+  "descricao": "30/45/60/75/90 DIAS",
+  "descricao_original": "30/45/60/75/90"
+ },
+ {
+  "codigo": "052",
+  "descricao": "30/60 DIAS",
+  "descricao_original": "30/60 DIAS"
+ },
+ {
+  "codigo": "053",
+  "descricao": "30/60/75 DIAS",
+  "descricao_original": "30/60/75"
+ },
+ {
+  "codigo": "055",
+  "descricao": "30/60/90 DIAS",
+  "descricao_original": "30/60/90"
+ },
+ {
+  "codigo": "056",
+  "descricao": "30/60/90/120 DIAS",
+  "descricao_original": "30/60/90/120"
+ },
+ {
+  "codigo": "058",
+  "descricao": "35 DIAS",
+  "descricao_original": "35 DIAS"
+ },
+ {
+  "codigo": "062",
+  "descricao": "40 DIAS",
+  "descricao_original": "40 DD"
+ },
+ {
+  "codigo": "063",
+  "descricao": "40/50/60 DIAS",
+  "descricao_original": "40/50/60 DIAS"
+ },
+ {
+  "codigo": "064",
+  "descricao": "40/50/60/70 DIAS",
+  "descricao_original": "40/50/60/70 DIAS"
+ },
+ {
+  "codigo": "066",
+  "descricao": "40/60/80 DIAS",
+  "descricao_original": "40/60/80 DIAS"
+ },
+ {
+  "codigo": "070",
+  "descricao": "45 DIAS",
+  "descricao_original": "45"
+ },
+ {
+  "codigo": "073",
+  "descricao": "45/60 DIAS",
+  "descricao_original": "45/60"
+ },
+ {
+  "codigo": "074",
+  "descricao": "45/60/75 DIAS",
+  "descricao_original": "45/60/75"
+ },
+ {
+  "codigo": "075",
+  "descricao": "45/60/75/90 DIAS",
+  "descricao_original": "45/60/75/90"
+ },
+ {
+  "codigo": "076",
+  "descricao": "45/60/75/90/105 DIAS",
+  "descricao_original": "45/60/75/90/105"
+ },
+ {
+  "codigo": "083",
+  "descricao": "45/75/105 DIAS",
+  "descricao_original": "45/75/105"
+ },
+ {
+  "codigo": "085",
+  "descricao": "45/75/105/135 DIAS",
+  "descricao_original": "45/75/105/135"
+ },
+ {
+  "codigo": "091",
+  "descricao": "50/60 DIAS",
+  "descricao_original": "50/60 DD"
+ },
+ {
+  "codigo": "092",
+  "descricao": "50/60/70 DIAS",
+  "descricao_original": "50/60/70"
+ },
+ {
+  "codigo": "093",
+  "descricao": "50/60/70/80 DIAS",
+  "descricao_original": "50/60/70/80"
+ },
+ {
+  "codigo": "099",
+  "descricao": "60 DIAS",
+  "descricao_original": "60"
+ },
+ {
+  "codigo": "102",
+  "descricao": "60/75 DIAS",
+  "descricao_original": "60/75 DIAS"
+ },
+ {
+  "codigo": "103",
+  "descricao": "60/75/90 DIAS",
+  "descricao_original": "60/75/90"
+ },
+ {
+  "codigo": "107",
+  "descricao": "60/80/100/120 DIAS",
+  "descricao_original": "60/80/100/120"
+ },
+ {
+  "codigo": "108",
+  "descricao": "60/90 DIAS",
+  "descricao_original": "60/90"
+ },
+ {
+  "codigo": "109",
+  "descricao": "60/90/120 DIAS",
+  "descricao_original": "60/90/120"
+ },
+ {
+  "codigo": "110",
+  "descricao": "60/90/120/150 DIAS",
+  "descricao_original": "60/90/120/150"
+ },
+ {
+  "codigo": "111",
+  "descricao": "70 DIAS",
+  "descricao_original": "70"
+ },
+ {
+  "codigo": "112",
+  "descricao": "70/80/90 DIAS",
+  "descricao_original": "70/80/90"
+ },
+ {
+  "codigo": "113",
+  "descricao": "70/80/90/100 DIAS",
+  "descricao_original": "70/80/90/100"
+ },
+ {
+  "codigo": "121",
+  "descricao": "90 DIAS",
+  "descricao_original": "90 DIAS"
+ },
+ {
+  "codigo": "126",
+  "descricao": "90/120 DIAS",
+  "descricao_original": "90/120 DD"
+ },
+ {
+  "codigo": "127",
+  "descricao": "90/120/150 DIAS",
+  "descricao_original": "90/120/150"
+ },
+ {
+  "codigo": "128",
+  "descricao": "90/120/150/180 DIAS",
+  "descricao_original": "90/120/150/180"
+ },
+ {
+  "codigo": "131",
+  "descricao": "100 DIAS",
+  "descricao_original": "100"
+ },
+ {
+  "codigo": "135",
+  "descricao": "120 DIAS",
+  "descricao_original": "120"
+ },
+ {
+  "codigo": "136",
+  "descricao": "120/150 DIAS",
+  "descricao_original": "120/150"
+ },
+ {
+  "codigo": "137",
+  "descricao": "120/150/180 DIAS",
+  "descricao_original": "120/150/180"
+ },
+ {
+  "codigo": "138",
+  "descricao": "150 DIAS",
+  "descricao_original": "150"
+ },
+ {
+  "codigo": "139",
+  "descricao": "150/180 DIAS",
+  "descricao_original": "150/180"
+ },
+ {
+  "codigo": "141",
+  "descricao": "180 DIAS",
+  "descricao_original": "180"
+ },
+ {
+  "codigo": "146",
+  "descricao": "ANTECIPADO",
+  "descricao_original": "ANTECIPADO"
+ },
+ {
+  "codigo": "164",
+  "descricao": "30,45,60,75,90,105,1",
+  "descricao_original": "30,45,60,75,90,105,1"
+ },
+ {
+  "codigo": "167",
+  "descricao": "35/42/49 DIAS",
+  "descricao_original": "35/42/49 DIAS"
+ },
+ {
+  "codigo": "168",
+  "descricao": "30/60/90/105 DIAS",
+  "descricao_original": "30/60/90/105 DIAS"
+ },
+ {
+  "codigo": "170",
+  "descricao": "60/70/80 DIAS",
+  "descricao_original": "60/70/80 DD"
+ },
+ {
+  "codigo": "172",
+  "descricao": "75 DIAS",
+  "descricao_original": "75"
+ },
+ {
+  "codigo": "177",
+  "descricao": "42/49/56 DIAS",
+  "descricao_original": "42/49/56 DD"
+ },
+ {
+  "codigo": "185",
+  "descricao": "30/60/75/90 DIAS",
+  "descricao_original": "30/60/75/90"
+ },
+ {
+  "codigo": "187",
+  "descricao": "30/60/90/120/150 DIAS",
+  "descricao_original": "30/60/90/120/150"
+ },
+ {
+  "codigo": "188",
+  "descricao": "60/90/120/150/180 DIAS",
+  "descricao_original": "60/90/120/150/180"
+ },
+ {
+  "codigo": "190",
+  "descricao": "0/20/30 DIAS",
+  "descricao_original": "0/20/30"
+ },
+ {
+  "codigo": "195",
+  "descricao": "60/75/90/105/120 DIAS",
+  "descricao_original": "60/75/90/105/120"
+ },
+ {
+  "codigo": "196",
+  "descricao": "35/42/49/56 DIAS",
+  "descricao_original": "35/42/49/56 DIAS"
+ },
+ {
+  "codigo": "193",
+  "descricao": "45/60/70 DIAS",
+  "descricao_original": "45/60/70"
+ },
+ {
+  "codigo": "208",
+  "descricao": "27/47 DIAS",
+  "descricao_original": "27/47"
+ },
+ {
+  "codigo": "212",
+  "descricao": "30/60/90/120/150/180 DIAS",
+  "descricao_original": "30/60/90/120/150/180"
+ },
+ {
+  "codigo": "218",
+  "descricao": "75/90/105 DIAS",
+  "descricao_original": "75/90/105"
+ },
+ {
+  "codigo": "226",
+  "descricao": "7 DIAS",
+  "descricao_original": "7 DIAS"
+ },
+ {
+  "codigo": "251",
+  "descricao": "40/70/100 DIAS",
+  "descricao_original": "40/70/100"
+ },
+ {
+  "codigo": "255",
+  "descricao": "40/50/60/70/80 DIAS",
+  "descricao_original": "40/50/60/70/80"
+ },
+ {
+  "codigo": "263",
+  "descricao": "40/50/60/70/80/90 DIAS",
+  "descricao_original": "40/50/60/70/80/90"
+ },
+ {
+  "codigo": "270",
+  "descricao": "42 DIAS",
+  "descricao_original": "42"
+ },
+ {
+  "codigo": "305",
+  "descricao": "28/35/42/49 DIAS",
+  "descricao_original": "28/35/42/49 DIAS"
+ },
+ {
+  "codigo": "325",
+  "descricao": "49 DIAS",
+  "descricao_original": "49 DD"
+ },
+ {
+  "codigo": "329",
+  "descricao": "60/70/80/90 DIAS",
+  "descricao_original": "60/70/80/90"
+ },
+ {
+  "codigo": "331",
+  "descricao": "25 DIAS",
+  "descricao_original": "25"
+ },
+ {
+  "codigo": "332",
+  "descricao": "30/60/90/120/150/180 DIAS",
+  "descricao_original": "30/60/90/120/150/180"
+ },
+ {
+  "codigo": "349",
+  "descricao": "60/90/120/150/180/21",
+  "descricao_original": "60/90/120/150/180/21"
+ },
+ {
+  "codigo": "351",
+  "descricao": "35/42 DIAS",
+  "descricao_original": "35/42"
+ },
+ {
+  "codigo": "355",
+  "descricao": "75/90/105/120 DIAS",
+  "descricao_original": "75/90/105/120"
+ },
+ {
+  "codigo": "356",
+  "descricao": "30/45/60/90 DIAS",
+  "descricao_original": "30/45/60/90"
+ },
+ {
+  "codigo": "357",
+  "descricao": "21/28 DIAS",
+  "descricao_original": "21/28 DIAS"
+ },
+ {
+  "codigo": "360",
+  "descricao": "49/56/63 DIAS",
+  "descricao_original": "49/56/63 DD"
+ },
+ {
+  "codigo": "367",
+  "descricao": "30/60/90/120/150/180 DIAS",
+  "descricao_original": "30/60/90/120/150/180"
+ },
+ {
+  "codigo": "377",
+  "descricao": "75/90 DIAS",
+  "descricao_original": "75/90 DD"
+ },
+ {
+  "codigo": "381",
+  "descricao": "28/35/42/49/56/63/70 DIAS",
+  "descricao_original": "28/35/42/49/56/63/70"
+ },
+ {
+  "codigo": "397",
+  "descricao": "60/70 DIAS",
+  "descricao_original": "60/70 DIAS"
+ },
+ {
+  "codigo": "428",
+  "descricao": "A VISTA/30/60/90 DIAS",
+  "descricao_original": "A VISTA - 30/60/90"
+ },
+ {
+  "codigo": "443",
+  "descricao": "30/60/90/120/150/180/210 DIAS",
+  "descricao_original": "30/60/90/120/150/180/210 DD"
+ },
+ {
+  "codigo": "465",
+  "descricao": "60/120/150 DIAS",
+  "descricao_original": "60/120/150"
+ },
+ {
+  "codigo": "466",
+  "descricao": "60/90/120/150/180/21",
+  "descricao_original": "60/90/120/150/180/21"
+ },
+ {
+  "codigo": "469",
+  "descricao": "20/40/60/80/100 DIAS",
+  "descricao_original": "20/40/60/80/100"
+ },
+ {
+  "codigo": "470",
+  "descricao": "20/40/60/80/100/120 DIAS",
+  "descricao_original": "20/40/60/80/100/120"
+ },
+ {
+  "codigo": "473",
+  "descricao": "30/60/90/120/150/180 DIAS",
+  "descricao_original": "30/60/90/120/150/180"
+ },
+ {
+  "codigo": "474",
+  "descricao": "30/60/90/120/150/180 DIAS",
+  "descricao_original": "30/60/90/120/150/180"
+ },
+ {
+  "codigo": "476",
+  "descricao": "42/49/56/63 DIAS",
+  "descricao_original": "42/49/56/63 DIAS"
+ },
+ {
+  "codigo": "500",
+  "descricao": "35/65/95 DIAS",
+  "descricao_original": "35/65/95 DIAS"
+ },
+ {
+  "codigo": "501",
+  "descricao": "20/30/50 DIAS",
+  "descricao_original": "20/30/50"
+ },
+ {
+  "codigo": "502",
+  "descricao": "28/42 DIAS",
+  "descricao_original": "28/42 DD"
+ },
+ {
+  "codigo": "504",
+  "descricao": "62 DIAS",
+  "descricao_original": "62 DIAS"
+ },
+ {
+  "codigo": "506",
+  "descricao": "0/30/45/60 DIAS",
+  "descricao_original": "0,30,45,60"
+ },
+ {
+  "codigo": "508",
+  "descricao": "36 DIAS",
+  "descricao_original": "36"
+ },
+ {
+  "codigo": "509",
+  "descricao": "35/50/65/80 DIAS",
+  "descricao_original": "35/50/65/80"
+ },
+ {
+  "codigo": "511",
+  "descricao": "50/65/80/95/110/125/140 DIAS",
+  "descricao_original": "50/65/80/95/110/125/140 DD"
+ },
+ {
+  "codigo": "512",
+  "descricao": "50/65/80/95/110/125/",
+  "descricao_original": "50/65/80/95/110/125/"
+ },
+ {
+  "codigo": "513",
+  "descricao": "15/30/60/75/90/110 DIAS",
+  "descricao_original": "15/30/60/75/90/110 D"
+ },
+ {
+  "codigo": "514",
+  "descricao": "40/55 DIAS",
+  "descricao_original": "40/55 DIAS"
+ },
+ {
+  "codigo": "515",
+  "descricao": "45/75/105/135/165 DIAS",
+  "descricao_original": "45/75/105/135/165"
+ },
+ {
+  "codigo": "516",
+  "descricao": "43/58/73/88/103/118/",
+  "descricao_original": "43/58/73/88/103/118/"
+ },
+ {
+  "codigo": "517",
+  "descricao": "31/46/61/76/91/106/1",
+  "descricao_original": "31/46/61/76/91/106/1"
+ },
+ {
+  "codigo": "518",
+  "descricao": "33/43/53 DIAS",
+  "descricao_original": "33/43/53"
+ },
+ {
+  "codigo": "519",
+  "descricao": "35/56/77/98 DIAS",
+  "descricao_original": "35/56/77/98 DIAS"
+ },
+ {
+  "codigo": "520",
+  "descricao": "75/90/105/120/135 DIAS",
+  "descricao_original": "75/90/105/120/135"
+ },
+ {
+  "codigo": "521",
+  "descricao": "20/40/70 DIAS",
+  "descricao_original": "20/40/70 DIAS"
+ },
+ {
+  "codigo": "522",
+  "descricao": "41 DIAS",
+  "descricao_original": "41 DIAS"
+ },
+ {
+  "codigo": "524",
+  "descricao": "60 DIAS",
+  "descricao_original": "60 PARCELAS VENCTO D"
+ },
+ {
+  "codigo": "525",
+  "descricao": "30 DIAS",
+  "descricao_original": "30 PARCELAS"
+ },
+ {
+  "codigo": "526",
+  "descricao": "75/95/120 DIAS",
+  "descricao_original": "75/95/120 DIAS"
+ },
+ {
+  "codigo": "527",
+  "descricao": "32/47/62 DIAS",
+  "descricao_original": "32/47/62 DIAS"
+ },
+ {
+  "codigo": "528",
+  "descricao": "34/49/64 DIAS",
+  "descricao_original": "34/49/64 DIAS"
+ },
+ {
+  "codigo": "536",
+  "descricao": "28/35/42/49/56/63/70/77/84 DIAS",
+  "descricao_original": "28/35/42/49/56/63/70/77/84 DIAS"
+ },
+ {
+  "codigo": "538",
+  "descricao": "32 DIAS",
+  "descricao_original": "32"
+ },
+ {
+  "codigo": "539",
+  "descricao": "32, 47, 62, 77, 92,",
+  "descricao_original": "32, 47, 62, 77, 92,"
+ },
+ {
+  "codigo": "540",
+  "descricao": "34, 49, 64, 79, 94,",
+  "descricao_original": "34, 49, 64, 79, 94,"
+ },
+ {
+  "codigo": "541",
+  "descricao": "35/50/65/80/95/112/1",
+  "descricao_original": "35/50/65/80/95/112/1"
+ },
+ {
+  "codigo": "542",
+  "descricao": "36/51/66/81/96/113/1",
+  "descricao_original": "36/51/66/81/96/113/1"
+ },
+ {
+  "codigo": "543",
+  "descricao": "37,52,67,82,97,114,1",
+  "descricao_original": "37,52,67,82,97,114,1"
+ },
+ {
+  "codigo": "545",
+  "descricao": "43,58,73,88,103,120,",
+  "descricao_original": "43,58,73,88,103,120,"
+ },
+ {
+  "codigo": "546",
+  "descricao": "42/70 DIAS",
+  "descricao_original": "42/70"
+ },
+ {
+  "codigo": "548",
+  "descricao": "31 DIAS",
+  "descricao_original": "31"
+ },
+ {
+  "codigo": "550",
+  "descricao": "28/35/42/49/56 DIAS",
+  "descricao_original": "28/35/42/49/56"
+ },
+ {
+  "codigo": "551",
+  "descricao": "33 DIAS",
+  "descricao_original": "33"
+ },
+ {
+  "codigo": "554",
+  "descricao": "A VISTA/30/60/90 DIAS",
+  "descricao_original": "A VISTA - 30/60/90"
+ },
+ {
+  "codigo": "553",
+  "descricao": "35/50/65/80/95 DIAS",
+  "descricao_original": "35/50/65/80/95"
+ },
+ {
+  "codigo": "556",
+  "descricao": "40,55,70,85,100,115,",
+  "descricao_original": "40,55,70,85,100,115,"
+ },
+ {
+  "codigo": "559",
+  "descricao": "49/56 DIAS",
+  "descricao_original": "49/56 DIAS"
+ },
+ {
+  "codigo": "561",
+  "descricao": "60/75/90/120/150 DIAS",
+  "descricao_original": "60/75/90/120/150"
+ },
+ {
+  "codigo": "562",
+  "descricao": "60/90/120/150/180/21",
+  "descricao_original": "60/90/120/150/180/21"
+ },
+ {
+  "codigo": "563",
+  "descricao": "45/75/90 DIAS",
+  "descricao_original": "45/75/90"
+ },
+ {
+  "codigo": "564",
+  "descricao": "89/104/119 DIAS",
+  "descricao_original": "89/104/119 DIAS"
+ },
+ {
+  "codigo": "565",
+  "descricao": "0/30/60 DIAS",
+  "descricao_original": "0/30/60 DIAS"
+ },
+ {
+  "codigo": "566",
+  "descricao": "0/30/60/90/120 DIAS",
+  "descricao_original": "0/30/60/90/120 DIAS"
+ },
+ {
+  "codigo": "567",
+  "descricao": "60/90/120/135 DIAS",
+  "descricao_original": "60/90/120/135 DIAS"
+ },
+ {
+  "codigo": "569",
+  "descricao": "7 PARCELAS TAF .",
+  "descricao_original": "7 PARCELAS TAF ."
+ },
+ {
+  "codigo": "570",
+  "descricao": "52/68/83/99/115/131/",
+  "descricao_original": "52/68/83/99/115/131/"
+ },
+ {
+  "codigo": "571",
+  "descricao": "101/131/162 DIAS",
+  "descricao_original": "101/131/162 DD"
+ },
+ {
+  "codigo": "572",
+  "descricao": "0/30/60/90 DIAS",
+  "descricao_original": "0/30/60/90 DIAS"
+ },
+ {
+  "codigo": "573",
+  "descricao": "181/223/283/358 DIAS",
+  "descricao_original": "181/223/283/358 DIAS"
+ },
+ {
+  "codigo": "574",
+  "descricao": "35/65 DIAS",
+  "descricao_original": "35/65"
+ },
+ {
+  "codigo": "575",
+  "descricao": "50 DIAS",
+  "descricao_original": "50 DIAS"
+ },
+ {
+  "codigo": "576",
+  "descricao": "51 DIAS",
+  "descricao_original": "51 DIAS"
+ },
+ {
+  "codigo": "581",
+  "descricao": "168/213/273/348 DIAS",
+  "descricao_original": "168/213/273/348 DIAS"
+ },
+ {
+  "codigo": "582",
+  "descricao": "35/42 DIAS",
+  "descricao_original": "35,42"
+ },
+ {
+  "codigo": "585",
+  "descricao": "165/210/270/345 DIAS",
+  "descricao_original": "165/210/270/345 DIAS"
+ },
+ {
+  "codigo": "599",
+  "descricao": "70/77/84 DIAS",
+  "descricao_original": "70/77/84"
+ },
+ {
+  "codigo": "600",
+  "descricao": "30/45/60/75/90/105 DIAS",
+  "descricao_original": "30/45/60/75/90/105 DIAS"
+ },
+ {
+  "codigo": "602",
+  "descricao": "56/63/70 DIAS",
+  "descricao_original": "56/63/70"
+ },
+ {
+  "codigo": "603",
+  "descricao": "30/55/80/105/130 DIAS",
+  "descricao_original": "30/55/80/105/130 DIA"
+ },
+ {
+  "codigo": "627",
+  "descricao": "30/50/70 DIAS",
+  "descricao_original": "30/50/70"
+ },
+ {
+  "codigo": "639",
+  "descricao": "40/50 DIAS",
+  "descricao_original": "40/50 DIAS"
+ },
+ {
+  "codigo": "644",
+  "descricao": "30/60/75 DIAS",
+  "descricao_original": "30/60/75"
+ },
+ {
+  "codigo": "651",
+  "descricao": "35/60/75 DIAS",
+  "descricao_original": "35/60/75"
+ },
+ {
+  "codigo": "652",
+  "descricao": "60/75/90/105/120/135 DIAS",
+  "descricao_original": "60/75/90/105/120/135"
+ },
+ {
+  "codigo": "672",
+  "descricao": "A VISTA/30/60 DIAS",
+  "descricao_original": "A VISTA 30/60 DIAS"
+ },
+ {
+  "codigo": "674",
+  "descricao": "45/60/75 DIAS",
+  "descricao_original": "45/60/75"
+ },
+ {
+  "codigo": "697",
+  "descricao": "30/45/60/75/90/105/120 DIAS",
+  "descricao_original": "30/45/60/75/90/105/120 DIAS"
+ },
+ {
+  "codigo": "698",
+  "descricao": "35/55 DIAS",
+  "descricao_original": "35/55 DIAS"
+ },
+ {
+  "codigo": "699",
+  "descricao": "32/47/62/77/92/107/122 DIAS",
+  "descricao_original": "32/47/62/77/92/107/122 DIAS"
+ },
+ {
+  "codigo": "705",
+  "descricao": "38/48 DIAS",
+  "descricao_original": "38/48 DD"
+ },
+ {
+  "codigo": "706",
+  "descricao": "50/60/90 DIAS",
+  "descricao_original": "50/60/90 DIAS"
+ },
+ {
+  "codigo": "707",
+  "descricao": "30/50/65/80/95/110/125 DIAS",
+  "descricao_original": "30/50/65/80/95/110/125 DIAS"
+ },
+ {
+  "codigo": "708",
+  "descricao": "35/50/65/80/95/110/125 DIAS",
+  "descricao_original": "35/ 50/ 65/ 80/ 95/ 110/ 125 DIAS"
+ },
+ {
+  "codigo": "712",
+  "descricao": "180/210/240/270/300/330/360 DIAS",
+  "descricao_original": "180/210/240/270/300/330/360"
+ },
+ {
+  "codigo": "718",
+  "descricao": "25/50/75/100 DIAS",
+  "descricao_original": "25/50/75/100 DIAS"
+ },
+ {
+  "codigo": "719",
+  "descricao": "60/75/90/105/120/135/150 DIAS",
+  "descricao_original": "60/75/90/105/120/135/150 DIAS"
+ },
+ {
+  "codigo": "724",
+  "descricao": "30/50/75/90 DIAS",
+  "descricao_original": "30/50/75/90 DIAS"
+ },
+ {
+  "codigo": "725",
+  "descricao": "A VISTA/30/60/75 DIAS",
+  "descricao_original": "A VISTA/30/60/75 DIAS"
+ },
+ {
+  "codigo": "726",
+  "descricao": "25/40/50 DIAS",
+  "descricao_original": "25/40/50 DIAS"
+ },
+ {
+  "codigo": "728",
+  "descricao": "39/54/69/74/99/114/129 DIAS",
+  "descricao_original": "39/54/69/74/99/114/129 DIAS"
+ },
+ {
+  "codigo": "729",
+  "descricao": "65/75 DIAS",
+  "descricao_original": "65/75 DIAS"
+ },
+ {
+  "codigo": "730",
+  "descricao": "30/60/75/90 DIAS",
+  "descricao_original": "30/60/75/90 DIAS"
+ },
+ {
+  "codigo": "731",
+  "descricao": "56/84 DIAS",
+  "descricao_original": "56/84 DIAS"
+ },
+ {
+  "codigo": "732",
+  "descricao": "34/49/64/79/94/109/124 DIAS",
+  "descricao_original": "34/49/64/79/94/109/124 DIAS"
+ },
+ {
+  "codigo": "733",
+  "descricao": "42/56/70/84/91 DIAS",
+  "descricao_original": "42/56/70/84/91 DIAS"
+ },
+ {
+  "codigo": "734",
+  "descricao": "60/70/90 DIAS",
+  "descricao_original": "60/70/90 DIAS"
+ },
+ {
+  "codigo": "735",
+  "descricao": "A VISTA/30 DIAS",
+  "descricao_original": "A VISTA/30 DIAS"
+ },
+ {
+  "codigo": "736",
+  "descricao": "30/45/75 DIAS",
+  "descricao_original": "30/45/75 DIAS"
+ },
+ {
+  "codigo": "737",
+  "descricao": "65 DIAS",
+  "descricao_original": "65 DIAS"
+ },
+ {
+  "codigo": "739",
+  "descricao": "A VISTA/45/75 DIAS",
+  "descricao_original": "A VISTA/45/75 DIAS"
+ },
+ {
+  "codigo": "740",
+  "descricao": "65/95/125/155 DIAS",
+  "descricao_original": "65/95/125/155 DIAS"
+ },
+ {
+  "codigo": "741",
+  "descricao": "40/70/100 DIAS",
+  "descricao_original": "40/70/100 DIAS"
+ },
+ {
+  "codigo": "742",
+  "descricao": "70/100/130 DIAS",
+  "descricao_original": "70/100/130 DIAS"
+ },
+ {
+  "codigo": "745",
+  "descricao": "05/15/25/35/45/55/65/75 DIAS",
+  "descricao_original": "05/15/25/35/45/55/65/75 DIAS"
+ },
+ {
+  "codigo": "747",
+  "descricao": "7/14/28/35/42/49/56 DIAS",
+  "descricao_original": "7/14/28/35/42/49/56 DIAS"
+ },
+ {
+  "codigo": "749",
+  "descricao": "45/65/85/105/120 DIAS",
+  "descricao_original": "45/65/85/105/120 DIAS"
+ },
+ {
+  "codigo": "751",
+  "descricao": "30/40/60/80/100/120 DIAS",
+  "descricao_original": "30/40/60/80/100/120 DIAS"
+ },
+ {
+  "codigo": "752",
+  "descricao": "33/43/63/83/102/123 DIAS",
+  "descricao_original": "33/43/63/83/102/123 DIAS"
+ },
+ {
+  "codigo": "754",
+  "descricao": "40/55/70/85/100/115/130 DIAS",
+  "descricao_original": "40/55/70/85/100/115/130 DIAS"
+ },
+ {
+  "codigo": "755",
+  "descricao": "130 DIAS",
+  "descricao_original": "130 DIAS"
+ },
+ {
+  "codigo": "756",
+  "descricao": "40/60/100 DIAS",
+  "descricao_original": "40/60/100 DIAS"
+ },
+ {
+  "codigo": "774",
+  "descricao": "67/82/97/112/127/142/157 DIAS",
+  "descricao_original": "67/82/97/112/127/142/157 DIAS"
+ },
+ {
+  "codigo": "775",
+  "descricao": "40/60/90/105 DIAS",
+  "descricao_original": "40/60/90/105 DAIS"
+ },
+ {
+  "codigo": "778",
+  "descricao": "14/21/28 DIAS",
+  "descricao_original": "14/21/28"
+ },
+ {
+  "codigo": "779",
+  "descricao": "35 DIAS",
+  "descricao_original": "35"
+ },
+ {
+  "codigo": "784",
+  "descricao": "28/58/89/120/149 DIAS",
+  "descricao_original": "28/58/89/120/149 DIAS"
+ },
+ {
+  "codigo": "785",
+  "descricao": "21/52/82/113/142/173 DIAS",
+  "descricao_original": "21/52/82/113/142/173 DIAS"
+ },
+ {
+  "codigo": "787",
+  "descricao": "110/139/170 DIAS",
+  "descricao_original": "110/139/170 DIAS"
+ },
+ {
+  "codigo": "793",
+  "descricao": "40/70/100/130 DIAS",
+  "descricao_original": "40/70/100/130 DIAS"
+ },
+ {
+  "codigo": "796",
+  "descricao": "83 DIAS",
+  "descricao_original": "83 DIAS"
+ },
+ {
+  "codigo": "808",
+  "descricao": "70/105 DIAS",
+  "descricao_original": "70/105 DIAS"
+ },
+ {
+  "codigo": "816",
+  "descricao": "11/21/42 DIAS",
+  "descricao_original": "11/21/42 DIAS"
+ },
+ {
+  "codigo": "820",
+  "descricao": "14/30/44/60/74/90 DIAS",
+  "descricao_original": "14/30/44/60/74/90"
+ },
+ {
+  "codigo": "823",
+  "descricao": "14/28/42/56 DIAS",
+  "descricao_original": "14/28/42/56 DIAS"
+ },
+ {
+  "codigo": "826",
+  "descricao": "0/28/35/42 DIAS",
+  "descricao_original": "0/28/35/42 DIAS"
+ },
+ {
+  "codigo": "831",
+  "descricao": "40/80 DIAS",
+  "descricao_original": "40/80 DIAS"
+ },
+ {
+  "codigo": "836",
+  "descricao": "35/40/45/50/55/60/65/70 DIAS",
+  "descricao_original": "35/40/45/50/55/60/65/70"
+ },
+ {
+  "codigo": "840",
+  "descricao": "60/90/130 DIAS",
+  "descricao_original": "60/90/130 DIAS"
+ },
+ {
+  "codigo": "847",
+  "descricao": "60/90/105 DIAS",
+  "descricao_original": "60/90/105 DIAS"
+ },
+ {
+  "codigo": "848",
+  "descricao": "25/45/65 DIAS",
+  "descricao_original": "25/45/65 DIAS"
+ },
+ {
+  "codigo": "849",
+  "descricao": "35/60/90 DIAS",
+  "descricao_original": "35/60/90 DIAS"
+ },
+ {
+  "codigo": "851",
+  "descricao": "62/76/90/104/118 DIAS",
+  "descricao_original": "62/76/90/104/118 DIAS"
+ },
+ {
+  "codigo": "852",
+  "descricao": "55/69/83/97/111/125 DIAS",
+  "descricao_original": "55/69/83/97/111/125 DIAS"
+ },
+ {
+  "codigo": "853",
+  "descricao": "17/24/31 DIAS",
+  "descricao_original": "17/24/31 DIAS"
+ },
+ {
+  "codigo": "854",
+  "descricao": "0/14/21/28/35/42/49/56 DIAS",
+  "descricao_original": "0/14/21/28/35/42/49/56 DIAS"
+ },
+ {
+  "codigo": "855",
+  "descricao": "35/45/55/65/75/85 DIAS",
+  "descricao_original": "35/45/55/65/75/85"
+ },
+ {
+  "codigo": "856",
+  "descricao": "25/35/45/55/65/75 DIAS",
+  "descricao_original": "25/35/45/55/65/75"
+ },
+ {
+  "codigo": "857",
+  "descricao": "30/35/40/45/50/55/60 DIAS",
+  "descricao_original": "30/35/40/45/50/55/60"
+ },
+ {
+  "codigo": "858",
+  "descricao": "112 DIAS",
+  "descricao_original": "112 DIAS"
+ },
+ {
+  "codigo": "859",
+  "descricao": "30/40/50/55/60/70/80/90 DIAS",
+  "descricao_original": "30/40/50/55/60/70/80/90"
+ },
+ {
+  "codigo": "862",
+  "descricao": "A VISTA/30/60/90/120 DIAS",
+  "descricao_original": "A VISTA/30/60/90/120"
+ },
+ {
+  "codigo": "863",
+  "descricao": "28/56/70 DIAS",
+  "descricao_original": "28/56/70"
+ },
+ {
+  "codigo": "865",
+  "descricao": "1 DIAS",
+  "descricao_original": "1 DIA"
+ },
+ {
+  "codigo": "866",
+  "descricao": "35/50/65/82 DIAS",
+  "descricao_original": "35/50/65/82"
+ },
+ {
+  "codigo": "867",
+  "descricao": "34/64/94 DIAS",
+  "descricao_original": "34/64/94 DIAS"
+ },
+ {
+  "codigo": "868",
+  "descricao": "30/50/75 DIAS",
+  "descricao_original": "30/50/75"
+ },
+ {
+  "codigo": "869",
+  "descricao": "0/28/35/42 DIAS",
+  "descricao_original": "0/28/35/42"
+ },
+ {
+  "codigo": "871",
+  "descricao": "35/45/56/66/76 DIAS",
+  "descricao_original": "35/45/56/66/76 DIAS"
+ },
+ {
+  "codigo": "872",
+  "descricao": "20/25/30 DIAS",
+  "descricao_original": "20/25/30"
+ },
+ {
+  "codigo": "873",
+  "descricao": "25/35/45 DIAS",
+  "descricao_original": "25/35/45"
+ },
+ {
+  "codigo": "874",
+  "descricao": "21/28/35/42/49/56 DIAS",
+  "descricao_original": "21/28/35/42/49/56 DIAS"
+ },
+ {
+  "codigo": "875",
+  "descricao": "110 DIAS",
+  "descricao_original": "110 DIAS"
+ },
+ {
+  "codigo": "877",
+  "descricao": "79 DIAS",
+  "descricao_original": "79 DIAS"
+ },
+ {
+  "codigo": "878",
+  "descricao": "95 DIAS",
+  "descricao_original": "95 DIAS"
+ },
+ {
+  "codigo": "879",
+  "descricao": "34/64/95 DIAS",
+  "descricao_original": "34/64/95 DIAS"
+ },
+ {
+  "codigo": "880",
+  "descricao": "49/79 DIAS",
+  "descricao_original": "49/79 DIAS"
+ },
+ {
+  "codigo": "881",
+  "descricao": "20/30/40/50/60/70 DIAS",
+  "descricao_original": "20/30/40/50/60/70 DIAS"
+ },
+ {
+  "codigo": "882",
+  "descricao": "28/42/56/70/84/98/112 DIAS",
+  "descricao_original": "28/42/56/70/84/98/112 DIAS"
+ },
+ {
+  "codigo": "883",
+  "descricao": "63/70/84 DIAS",
+  "descricao_original": "63/70/84 DIAS"
+ },
+ {
+  "codigo": "884",
+  "descricao": "45/60/75/85 DIAS",
+  "descricao_original": "45/60/75/85"
+ },
+ {
+  "codigo": "885",
+  "descricao": "21/28/35 DIAS",
+  "descricao_original": "21/28/35 DD"
+ },
+ {
+  "codigo": "886",
+  "descricao": "55/85/115 DIAS",
+  "descricao_original": "55/85/115 DIAS"
+ },
+ {
+  "codigo": "887",
+  "descricao": "63/70/77/84 DIAS",
+  "descricao_original": "63/70/77/84"
+ },
+ {
+  "codigo": "891",
+  "descricao": "40/45/50/55/60 DIAS",
+  "descricao_original": "40/45/50/55/60 DIAS"
+ },
+ {
+  "codigo": "892",
+  "descricao": "7/14/21 DIAS",
+  "descricao_original": "7/14/21 DIAS"
+ },
+ {
+  "codigo": "893",
+  "descricao": "90/97/104/114/121/135/142/149 DIAS",
+  "descricao_original": "90/97/104/114/121/135/142/149 DIAS"
+ },
+ {
+  "codigo": "894",
+  "descricao": "40/70/100/130 DIAS",
+  "descricao_original": "40/70/100/130"
+ },
+ {
+  "codigo": "895",
+  "descricao": "26/36 DIAS",
+  "descricao_original": "26/36"
+ },
+ {
+  "codigo": "896",
+  "descricao": "122 DIAS",
+  "descricao_original": "122 DIAS"
+ },
+ {
+  "codigo": "899",
+  "descricao": "0/20 DIAS",
+  "descricao_original": "0/20 IDAS"
+ },
+ {
+  "codigo": "900",
+  "descricao": "23/24 DIAS",
+  "descricao_original": "23/24"
+ },
+ {
+  "codigo": "901",
+  "descricao": "23/30/37/44 DIAS",
+  "descricao_original": "23/30/37/44 DIAS"
+ },
+ {
+  "codigo": "902",
+  "descricao": "28/35/42/49/56 DIAS",
+  "descricao_original": "28/35/42/49/56 DIAS"
+ },
+ {
+  "codigo": "903",
+  "descricao": "0/30/60/90/120 DIAS",
+  "descricao_original": "0/30/60/90/120"
+ },
+ {
+  "codigo": "904",
+  "descricao": "0/30/60/90/120 YBERA",
+  "descricao_original": "0/30/60/90/120 YBERA"
+ },
+ {
+  "codigo": "906",
+  "descricao": "8/16/24/32/40/48/56/64 DIAS",
+  "descricao_original": "8/16/24/32/40/48/56/64 DIAS"
+ },
+ {
+  "codigo": "907",
+  "descricao": "56/75/84 DIAS",
+  "descricao_original": "56/75/84 DIAS"
+ },
+ {
+  "codigo": "908",
+  "descricao": "42/49/56/63/70 DIAS",
+  "descricao_original": "42/49/56/63/70 DIAS"
+ },
+ {
+  "codigo": "909",
+  "descricao": "45/55/65 DIAS",
+  "descricao_original": "45/55/65 DIAS"
+ },
+ {
+  "codigo": "911",
+  "descricao": "0/30/60/90/120 DIAS",
+  "descricao_original": "0,30,60,90,120 DIAS"
+ },
+ {
+  "codigo": "912",
+  "descricao": "27/47/60 DIAS",
+  "descricao_original": "27/47/60 DIAS"
+ },
+ {
+  "codigo": "913",
+  "descricao": "24 DIAS",
+  "descricao_original": "24"
+ },
+ {
+  "codigo": "914",
+  "descricao": "14/21/28/35 DIAS",
+  "descricao_original": "14/21/28/35 DIAS"
+ },
+ {
+  "codigo": "915",
+  "descricao": "25/35 DIAS",
+  "descricao_original": "25/35 DIAS"
+ },
+ {
+  "codigo": "916",
+  "descricao": "0,30,60 (30%/30/60)",
+  "descricao_original": "0,30,60 (30%/30/60)"
+ },
+ {
+  "codigo": "917",
+  "descricao": "73/80/87/101/108/115/122 DIAS",
+  "descricao_original": "73/80/87/101/108/115/122"
+ },
+ {
+  "codigo": "918",
+  "descricao": "65/110/140 DIAS",
+  "descricao_original": "65/110/140 DIAS"
+ },
+ {
+  "codigo": "920",
+  "descricao": "105 DIAS",
+  "descricao_original": "105 DIAS"
+ },
+ {
+  "codigo": "921",
+  "descricao": "7/14/21/28 DIAS",
+  "descricao_original": "7/14/21/28 DIAS"
+ },
+ {
+  "codigo": "922",
+  "descricao": "21/28/35/42 DIAS",
+  "descricao_original": "21/28/35/42 DIAS"
+ },
+ {
+  "codigo": "929",
+  "descricao": "49/56/63/70 DIAS",
+  "descricao_original": "49/56/63/70 DIAS"
+ },
+ {
+  "codigo": "937",
+  "descricao": "14/21 DIAS",
+  "descricao_original": "14/21 DIAS"
+ },
+ {
+  "codigo": "938",
+  "descricao": "10/27/31/38/45 DIAS",
+  "descricao_original": "10/27/31/38/45 DIAS"
+ },
+ {
+  "codigo": "939",
+  "descricao": "7/14 DIAS",
+  "descricao_original": "7/14 DIAS"
+ },
+ {
+  "codigo": "940",
+  "descricao": "15/30/45/60/75 DIAS",
+  "descricao_original": "15/30/45/60/75 DIAS"
+ },
+ {
+  "codigo": "941",
+  "descricao": "21/36/51 DIAS",
+  "descricao_original": "21/36/51 DIAS"
+ },
+ {
+  "codigo": "942",
+  "descricao": "40/60/75 DIAS",
+  "descricao_original": "40/60/75 DIAS"
+ },
+ {
+  "codigo": "943",
+  "descricao": "22/29 DIAS",
+  "descricao_original": "22/29 DAIS"
+ },
+ {
+  "codigo": "944",
+  "descricao": "24/31/38 DIAS",
+  "descricao_original": "24/31/38 DIAS"
+ },
+ {
+  "codigo": "945",
+  "descricao": "28/35/49/53 DIAS",
+  "descricao_original": "28/35/49/53 DIAS"
+ },
+ {
+  "codigo": "946",
+  "descricao": "5 PARCELAS PIERLUIGI",
+  "descricao_original": "5 PARCELAS PIERLUIGI"
+ },
+ {
+  "codigo": "948",
+  "descricao": "40/50/60/70/80/90/100 DIAS",
+  "descricao_original": "40/50/60/70/80/90/100 DIAS"
+ },
+ {
+  "codigo": "949",
+  "descricao": "30/40/50/60/70/80 DIAS",
+  "descricao_original": "30/40/50/60/70/80 DIAS"
+ },
+ {
+  "codigo": "950",
+  "descricao": "30/40/50/60/70/90 DIAS",
+  "descricao_original": "30/40/50/60/70/90 DIAS"
+ },
+ {
+  "codigo": "952",
+  "descricao": "35/65/95/105 DIAS",
+  "descricao_original": "35/65/95/105 DIAS"
+ },
+ {
+  "codigo": "953",
+  "descricao": "15/45/60 DIAS",
+  "descricao_original": "15/45/60 DIAS"
+ },
+ {
+  "codigo": "954",
+  "descricao": "25/40/55 DIAS",
+  "descricao_original": "25/40/55 DIAS"
+ },
+ {
+  "codigo": "955",
+  "descricao": "25/32 DIAS",
+  "descricao_original": "25/32 DIAS"
+ },
+ {
+  "codigo": "956",
+  "descricao": "17/24/31/38 DIAS",
+  "descricao_original": "17/24/31/38 DIAS"
+ },
+ {
+  "codigo": "957",
+  "descricao": "59/74/90/103/118/133/149/164 DIAS",
+  "descricao_original": "59/74/90/103/118/133/149/164 DIAS"
+ },
+ {
+  "codigo": "958",
+  "descricao": "30/42/56 DIAS",
+  "descricao_original": "30/42/56 DIAS"
+ },
+ {
+  "codigo": "959",
+  "descricao": "20/45/60/75/90 DIAS",
+  "descricao_original": "20/45/60/75/90 DIAS"
+ },
+ {
+  "codigo": "960",
+  "descricao": "35/40 DIAS",
+  "descricao_original": "35/40 DIAS"
+ },
+ {
+  "codigo": "961",
+  "descricao": "35/49/55/65 DIAS",
+  "descricao_original": "35/49/55/65 DIAS"
+ },
+ {
+  "codigo": "962",
+  "descricao": "36/66/81 DIAS",
+  "descricao_original": "36/66/81"
+ },
+ {
+  "codigo": "963",
+  "descricao": "33/63/78 DIAS",
+  "descricao_original": "33/63/78"
+ },
+ {
+  "codigo": "967",
+  "descricao": "42/49 DIAS",
+  "descricao_original": "42/49 DIAS"
+ },
+ {
+  "codigo": "9C8",
+  "descricao": "14 DIAS",
+  "descricao_original": "14 DIAS"
+ },
+ {
+  "codigo": "9DO",
+  "descricao": "70/80 DIAS",
+  "descricao_original": "70/80 DIAS"
+ },
+ {
+  "codigo": "9FU",
+  "descricao": "70/90/105 DIAS",
+  "descricao_original": "70/90/105 DD"
+ },
+ {
+  "codigo": "9IP",
+  "descricao": "47/62 DIAS",
+  "descricao_original": "47/62 DD"
+ },
+ {
+  "codigo": "9IQ",
+  "descricao": "64/74/84 DIAS",
+  "descricao_original": "64/74/84 DD"
+ },
+ {
+  "codigo": "9IR",
+  "descricao": "53/68 DIAS",
+  "descricao_original": "53/68 DD"
+ },
+ {
+  "codigo": "9IS",
+  "descricao": "59/74/84 DIAS",
+  "descricao_original": "59/74/84 DD"
+ },
+ {
+  "codigo": "9IT",
+  "descricao": "61/71/81 DIAS",
+  "descricao_original": "61/71/81 DD"
+ },
+ {
+  "codigo": "9IU",
+  "descricao": "63/73/83 DIAS",
+  "descricao_original": "63/73/83 DD"
+ },
+ {
+  "codigo": "9IV",
+  "descricao": "55/62 DIAS",
+  "descricao_original": "55/62 DD"
+ },
+ {
+  "codigo": "9IX",
+  "descricao": "71/86 DIAS",
+  "descricao_original": "71/86 DD"
+ },
+ {
+  "codigo": "054",
+  "descricao": "54 DIAS",
+  "descricao_original": "54 PARCELAS"
+ },
+ {
+  "codigo": "55",
+  "descricao": "54 DIAS",
+  "descricao_original": "54 PARCELAS"
+ },
+ {
+  "codigo": "9IZ",
+  "descricao": "56/63/77 DIAS",
+  "descricao_original": "56/63/77 DD"
+ },
+ {
+  "codigo": "9JA",
+  "descricao": "69/84 DIAS",
+  "descricao_original": "69/84 DD"
+ },
+ {
+  "codigo": "9JC",
+  "descricao": "65/75/90 DIAS",
+  "descricao_original": "65/75/90 DD"
+ },
+ {
+  "codigo": "9JD",
+  "descricao": "55/62/69 DIAS",
+  "descricao_original": "55/62/69 DD"
+ },
+ {
+  "codigo": "9JE",
+  "descricao": "54/61/74 DIAS",
+  "descricao_original": "54/61/74 DD"
+ },
+ {
+  "codigo": "9JF",
+  "descricao": "90/105/120/135/150/165/180/195/210 DIAS",
+  "descricao_original": "90/105/120/135/150/165/180/195/210 DD"
+ },
+ {
+  "codigo": "9JG",
+  "descricao": "49/63 DIAS",
+  "descricao_original": "49/63 DD"
+ },
+ {
+  "codigo": "9JH",
+  "descricao": "52/67 DIAS",
+  "descricao_original": "52/67"
+ },
+ {
+  "codigo": "9JI",
+  "descricao": "50/75/80/95 DIAS",
+  "descricao_original": "50/75/80/95 DD"
+ },
+ {
+  "codigo": "9JJ",
+  "descricao": "51/66 DIAS",
+  "descricao_original": "51/66 D"
+ },
+ {
+  "codigo": "9JL",
+  "descricao": "8/10 DIAS",
+  "descricao_original": "8/10"
+ },
+ {
+  "codigo": "9JN",
+  "descricao": "30/60/90/120/150/180/210/240 DIAS",
+  "descricao_original": "30/60/90/120/150/180/210/240 DD"
+ },
+ {
+  "codigo": "9JO",
+  "descricao": "60/75/85 DIAS",
+  "descricao_original": "60/75/85 DD"
+ },
+ {
+  "codigo": "9JP",
+  "descricao": "50/62/72 DIAS",
+  "descricao_original": "50/62/72 DD"
+ },
+ {
+  "codigo": "9JS",
+  "descricao": "55/75/85 DIAS",
+  "descricao_original": "55/75/85 DD"
+ },
+ {
+  "codigo": "9JT",
+  "descricao": "61/68/75 DIAS",
+  "descricao_original": "61/68/75 DD"
+ },
+ {
+  "codigo": "9JU",
+  "descricao": "59/66/73 DIAS",
+  "descricao_original": "59/66/73 DD"
+ },
+ {
+  "codigo": "9JX",
+  "descricao": "71/86/101 DIAS",
+  "descricao_original": "71/86/101 DD"
+ },
+ {
+  "codigo": "9LA",
+  "descricao": "54/64 DIAS",
+  "descricao_original": "54/64 DD"
+ },
+ {
+  "codigo": "9LB",
+  "descricao": "60/67/74 DIAS",
+  "descricao_original": "60/67/74 DD"
+ },
+ {
+  "codigo": "9LC",
+  "descricao": "67 DIAS",
+  "descricao_original": "67 DD"
+ },
+ {
+  "codigo": "9LD",
+  "descricao": "64/71/78 DIAS",
+  "descricao_original": "64/71/78 DD"
+ },
+ {
+  "codigo": "9LE",
+  "descricao": "7/30/60 DIAS",
+  "descricao_original": "7/30/60 DD"
+ },
+ {
+  "codigo": "9LF",
+  "descricao": "44/58/64 DIAS",
+  "descricao_original": "44/58/64 DD"
+ },
+ {
+  "codigo": "9LH",
+  "descricao": "45/65/85 DIAS",
+  "descricao_original": "45/65/85 DD"
+ },
+ {
+  "codigo": "9LL",
+  "descricao": "69 DIAS",
+  "descricao_original": "69 DD"
+ },
+ {
+  "codigo": "9LP",
+  "descricao": "54/61/68 DIAS",
+  "descricao_original": "54/61/68 DD"
+ },
+ {
+  "codigo": "9LQ",
+  "descricao": "50/58/65 DIAS",
+  "descricao_original": "50/58/65 DD"
+ },
+ {
+  "codigo": "9LU",
+  "descricao": "51/58/68 DIAS",
+  "descricao_original": "51/58/68 DD"
+ },
+ {
+  "codigo": "9LX",
+  "descricao": "60/70/85 DIAS",
+  "descricao_original": "60/70/85 DD"
+ },
+ {
+  "codigo": "9LZ",
+  "descricao": "110/115 DIAS",
+  "descricao_original": "110/115 DD"
+ },
+ {
+  "codigo": "9MA",
+  "descricao": "100/115 DIAS",
+  "descricao_original": "100/115 DD"
+ },
+ {
+  "codigo": "9MB",
+  "descricao": "30/51/72/93/114/135 DIAS",
+  "descricao_original": "30/51/72/93/114/135 DD"
+ },
+ {
+  "codigo": "9MD",
+  "descricao": "65/72/79 DIAS",
+  "descricao_original": "65/72/79 DD"
+ },
+ {
+  "codigo": "9ME",
+  "descricao": "40/55/70/85/100/115/120/130 DIAS",
+  "descricao_original": "40/55/70/85/100/115/120/130 DD"
+ },
+ {
+  "codigo": "9MG",
+  "descricao": "61/71/81 DIAS",
+  "descricao_original": "61/71/81 DD"
+ },
+ {
+  "codigo": "9MJ",
+  "descricao": "6/9/12/15 DIAS",
+  "descricao_original": "6/9/12/15 DD"
+ },
+ {
+  "codigo": "9MM",
+  "descricao": "57/64/71 DIAS",
+  "descricao_original": "57/64/71 DD"
+ },
+ {
+  "codigo": "9MQ",
+  "descricao": "70/77/85 DIAS",
+  "descricao_original": "70/77/85 DD"
+ },
+ {
+  "codigo": "9MR",
+  "descricao": "50/57/64/71 DIAS",
+  "descricao_original": "50/57/64/71 DD"
+ },
+ {
+  "codigo": "9MS",
+  "descricao": "101/116 DIAS",
+  "descricao_original": "101/116 DD"
+ },
+ {
+  "codigo": "9MT",
+  "descricao": "85/100/115 DIAS",
+  "descricao_original": "85/100/115 DD"
+ },
+ {
+  "codigo": "9MX",
+  "descricao": "63/73 DIAS",
+  "descricao_original": "63/73 DD"
+ },
+ {
+  "codigo": "9NA",
+  "descricao": "0/15 DIAS",
+  "descricao_original": "0,15"
+ },
+ {
+  "codigo": "9NE",
+  "descricao": "54/69/84/99 DIAS",
+  "descricao_original": "54/69/84/99 DD"
+ },
+ {
+  "codigo": "9NF",
+  "descricao": "30/37/44/49/51/58/65/72 DIAS",
+  "descricao_original": "30/37/44/49/51/58/65/72 DD"
+ },
+ {
+  "codigo": "9NG",
+  "descricao": "52/67/82/97 DIAS",
+  "descricao_original": "52/67/82/97 DD"
+ },
+ {
+  "codigo": "9NH",
+  "descricao": "97 DIAS",
+  "descricao_original": "97 DD"
+ },
+ {
+  "codigo": "9NM",
+  "descricao": "58/68 DIAS",
+  "descricao_original": "58/68 DD"
+ },
+ {
+  "codigo": "9NO",
+  "descricao": "70/80/90/100/110/120/130 DIAS",
+  "descricao_original": "70/80/90/100/110/120/130 DD"
+ },
+ {
+  "codigo": "9NP",
+  "descricao": "61/71/86 DIAS",
+  "descricao_original": "61/71/86 DD"
+ },
+ {
+  "codigo": "9NQ",
+  "descricao": "39/49/59 DIAS",
+  "descricao_original": "39/49/59"
+ },
+ {
+  "codigo": "9NR",
+  "descricao": "60/75/120 DIAS",
+  "descricao_original": "60/75/120 DD"
+ },
+ {
+  "codigo": "9NS",
+  "descricao": "129 DIAS",
+  "descricao_original": "129 DD"
+ },
+ {
+  "codigo": "9NT",
+  "descricao": "128 DIAS",
+  "descricao_original": "128 DD"
+ },
+ {
+  "codigo": "9NV",
+  "descricao": "35/45/65/75/90 DIAS",
+  "descricao_original": "35/45/65/75/90 DD"
+ },
+ {
+  "codigo": "9OC",
+  "descricao": "48/58 DIAS",
+  "descricao_original": "48/58 DD"
+ },
+ {
+  "codigo": "9OD",
+  "descricao": "0/30/60/90 DIAS",
+  "descricao_original": "0/30/60/90 DD"
+ },
+ {
+  "codigo": "9OE",
+  "descricao": "39/46 DIAS",
+  "descricao_original": "39/46 DD"
+ },
+ {
+  "codigo": "9OX",
+  "descricao": "31/46/76/91 DIAS",
+  "descricao_original": "31/46/76/91 DD"
+ },
+ {
+  "codigo": "9OZ",
+  "descricao": "123 DIAS",
+  "descricao_original": "123 DD"
+ },
+ {
+  "codigo": "9PG",
+  "descricao": "35/63/94/125/153 DIAS",
+  "descricao_original": "35/63/94/125/153 DD"
+ },
+ {
+  "codigo": "9PK",
+  "descricao": "56/71 DIAS",
+  "descricao_original": "56/71 DD"
+ },
+ {
+  "codigo": "9PL",
+  "descricao": "30/65 DIAS",
+  "descricao_original": "30/65 DD"
+ },
+ {
+  "codigo": "9PM",
+  "descricao": "55/62/69/83/87 DIAS",
+  "descricao_original": "55/62/69/83/87 DD"
+ },
+ {
+  "codigo": "9PT",
+  "descricao": "85 DIAS",
+  "descricao_original": "85 DD"
+ },
+ {
+  "codigo": "9PV",
+  "descricao": "54/69 DIAS",
+  "descricao_original": "54/69 DD"
+ },
+ {
+  "codigo": "9PY",
+  "descricao": "36/50 DIAS",
+  "descricao_original": "36/50 DD"
+ },
+ {
+  "codigo": "9PZ",
+  "descricao": "50/75/100/125 DIAS",
+  "descricao_original": "50/75/100/125 DD"
+ },
+ {
+  "codigo": "9QA",
+  "descricao": "55/70/85/100/130 DIAS",
+  "descricao_original": "55/70/85/100/130 DD"
+ },
+ {
+  "codigo": "9QD",
+  "descricao": "48/63/83 DIAS",
+  "descricao_original": "48/63/83 DD"
+ },
+ {
+  "codigo": "9QE",
+  "descricao": "53/63/73/83/93 DIAS",
+  "descricao_original": "53/63/73/83/93 DD"
+ },
+ {
+  "codigo": "9QF",
+  "descricao": "119 DIAS",
+  "descricao_original": "119 DD"
+ },
+ {
+  "codigo": "9QG",
+  "descricao": "118 DIAS",
+  "descricao_original": "118 DD"
+ },
+ {
+  "codigo": "9QH",
+  "descricao": "0/60/90/120 DIAS",
+  "descricao_original": "0/60/90/120 DD"
+ },
+ {
+  "codigo": "9QI",
+  "descricao": "0/60/90/120 DIAS",
+  "descricao_original": "0/60/90/120 DD"
+ },
+ {
+  "codigo": "9QJ",
+  "descricao": "49/59/69 DIAS",
+  "descricao_original": "49/59/69 DD"
+ },
+ {
+  "codigo": "9QU",
+  "descricao": "37/47/57 DIAS",
+  "descricao_original": "37/47/57 DD"
+ },
+ {
+  "codigo": "9QV",
+  "descricao": "41/51/66 DIAS",
+  "descricao_original": "41/51/66 DD"
+ },
+ {
+  "codigo": "9QX",
+  "descricao": "37/42/47/52/57 DIAS",
+  "descricao_original": "37/42/47/52/57 DD"
+ },
+ {
+  "codigo": "9R1",
+  "descricao": "143 DIAS",
+  "descricao_original": "143 DD"
+ },
+ {
+  "codigo": "9R2",
+  "descricao": "145 DIAS",
+  "descricao_original": "145 DD"
+ },
+ {
+  "codigo": "9R4",
+  "descricao": "57/62 DIAS",
+  "descricao_original": "57/62 DD"
+ },
+ {
+  "codigo": "9R5",
+  "descricao": "25/45/56 DIAS",
+  "descricao_original": "25/45/56 DD"
+ },
+ {
+  "codigo": "9R6",
+  "descricao": "0/30/60/90 DIAS",
+  "descricao_original": "0/30/60/90 DD"
+ },
+ {
+  "codigo": "9R7",
+  "descricao": "42/52/62 DIAS",
+  "descricao_original": "42/52/62 DD"
+ },
+ {
+  "codigo": "9R8",
+  "descricao": "42/57 DIAS",
+  "descricao_original": "42/57 DD"
+ },
+ {
+  "codigo": "9R9",
+  "descricao": "43/58/73/88 DIAS",
+  "descricao_original": "43/58/73/88 DD"
+ },
+ {
+  "codigo": "9RA",
+  "descricao": "67/82 DIAS",
+  "descricao_original": "67/82 DD"
+ },
+ {
+  "codigo": "9RB",
+  "descricao": "41/51/61 DIAS",
+  "descricao_original": "41/51/61 DD"
+ },
+ {
+  "codigo": "9RG",
+  "descricao": "61 DIAS",
+  "descricao_original": "61 DIAS"
+ },
+ {
+  "codigo": "9RH",
+  "descricao": "0/45/75/105/135 DD SL",
+  "descricao_original": "0/45/75/105/135 DD SL"
+ },
+ {
+  "codigo": "9RO",
+  "descricao": "26/41/56/71/86 DIAS",
+  "descricao_original": "26/41/56/71/86 DD"
+ },
+ {
+  "codigo": "9RQ",
+  "descricao": "49/64 DIAS",
+  "descricao_original": "49/64 DD"
+ },
+ {
+  "codigo": "9RS",
+  "descricao": "42/49/56/63/70/77 DIAS",
+  "descricao_original": "42/49/56/63/70/77 DD"
+ },
+ {
+  "codigo": "9RT",
+  "descricao": "45/55/65/75/85/95/105/115/125 DIAS",
+  "descricao_original": "45/55/65/75/85/95/105/115/125 DD"
+ },
+ {
+  "codigo": "9RU",
+  "descricao": "50/60/70/80/90/110/120 DIAS",
+  "descricao_original": "50/60/70/80/90/110/120 DD"
+ },
+ {
+  "codigo": "9RX",
+  "descricao": "43/60/69 DIAS",
+  "descricao_original": "43/60/69"
+ },
+ {
+  "codigo": "9RZ",
+  "descricao": "64/79 DIAS",
+  "descricao_original": "64/79"
+ },
+ {
+  "codigo": "9S1",
+  "descricao": "40/55/70/85/100 DIAS",
+  "descricao_original": "40/55/70/85/100 DD"
+ }
+]

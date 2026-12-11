@@ -1,0 +1,16 @@
+[Unit]
+Description=Portal de Pedidos Maystar
+After=network.target
+
+[Service]
+WorkingDirectory=/lodisa
+ExecStart=/lodisa/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+User=root
+# Troque a chave antes de iniciar:
+Environment=PORTAL_API_KEY=troque-por-uma-chave-forte
+Environment=PORTAL_FILIAIS=RJ;RS;MG;PR
+# Opcional: Environment=FORNECEDOR_IPS_PERMITIDOS=203.0.113.10
+
+[Install]
+WantedBy=multi-user.target

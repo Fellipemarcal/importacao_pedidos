@@ -1,0 +1,15 @@
+[
+  {
+    "codigo": "000001",
+    "nome": "VENDEDOR EXEMPLO LTDA",
+    "nome_reduzido": "EXEMPLO",
+    "endereco": "RUA EXEMPLO, 100",
+    "bairro": "CENTRO",
+    "municipio": "CURITIBA",
+    "uf": "PR",
+    "cep": "80000-000",
+    "cnpj": "00000000000000",
+    "cnpj_formatado": "00.000.000/0000-00",
+    "email": "vendedor@exemplo.com"
+  }
+]

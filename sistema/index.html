@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Pedidos — Maystar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10161D;
+    --surface: #1B2430;
+    --surface-2: #222D3B;
+    --border: #2C3948;
+    --text: #E8EDF2;
+    --text-muted: #7C8A99;
+    --accent: #3D8BFD;
+    --accent-dim: #2A4F7E;
+    --pendente: #F0A93E;
+    --processado: #34C77A;
+    --erro: #E5484D;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+
+  header{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--border);
+  }
+  .brand-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);
+    letter-spacing:0.12em;text-transform:uppercase;margin:0 0 6px;
+  }
+  h1{margin:0;font-size:24px;font-weight:600;}
+  .subtitle{color:var(--text-muted);font-size:14px;margin-top:4px;}
+
+  .settings{
+    display:flex;gap:10px;align-items:center;
+  }
+  .settings input{
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding:7px 10px;border-radius:6px;
+    width:170px;
+  }
+  .settings label{font-size:11px;color:var(--text-muted);display:block;margin-bottom:3px;}
+
+  /* Upload zone */
+  .dropzone{
+    background:var(--surface);border:2px dashed var(--border);border-radius:var(--radius);
+    padding:40px 24px;text-align:center;cursor:pointer;transition:border-color .15s, background .15s;
+    margin-bottom:28px;
+  }
+  .dropzone:hover, .dropzone.dragover{border-color:var(--accent);background:var(--surface-2);}
+  .dropzone .icon{font-size:28px;margin-bottom:10px;}
+  .dropzone .main-text{font-size:15px;font-weight:500;}
+  .dropzone .sub-text{font-size:13px;color:var(--text-muted);margin-top:6px;}
+  .dropzone input{display:none;}
+  .filename-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--border);border-radius:20px;
+    padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:14px;
+  }
+
+  button.primary{
+    background:var(--accent);color:#fff;border:none;border-radius:8px;
+    padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;
+    font-family:'IBM Plex Sans',sans-serif;transition:background .15s;
+  }
+  button.primary:hover{background:#5B9DFF;}
+  button.primary:disabled{background:var(--accent-dim);cursor:not-allowed;color:var(--text-muted);}
+
+  .actions{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px 0 28px;}
+
+  /* Status cards */
+  .status-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px;}
+  .status-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px 20px;position:relative;overflow:hidden;
+  }
+  .status-card::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  }
+  .status-card.pendente::before{background:var(--pendente);}
+  .status-card.processado::before{background:var(--processado);}
+  .status-card.erro::before{background:var(--erro);}
+  .status-card.valor::before{background:var(--accent);}
+  .status-card .label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--text-muted);
+  }
+  .status-card .value{font-size:30px;font-weight:600;margin-top:6px;}
+
+  /* Manifest / result stamps */
+  .manifest{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 24px;margin-bottom:28px;display:none;
+  }
+  .manifest-header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--border);
+  }
+  .manifest-header h3{margin:0;font-size:15px;font-weight:600;}
+  .manifest-header .meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted);}
+  .manifest-row{
+    display:flex;align-items:center;gap:12px;padding:9px 0;
+    border-bottom:1px solid var(--surface-2);font-size:13px;
+  }
+  .manifest-row:last-child{border-bottom:none;}
+  .stamp{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.06em;
+    padding:3px 9px;border-radius:4px;border:1.5px solid;flex-shrink:0;width:56px;text-align:center;
+  }
+  .stamp.ok{color:var(--processado);border-color:var(--processado);}
+  .stamp.fail{color:var(--erro);border-color:var(--erro);}
+  .manifest-row .line-no{font-family:'IBM Plex Mono',monospace;color:var(--text-muted);font-size:12px;width:56px;flex-shrink:0;}
+  .manifest-row .detail{color:var(--text);flex:1;}
+  .manifest-row .detail .motivo{color:var(--erro);font-size:12px;display:block;margin-top:2px;}
+
+  /* Abas de visualização (Todos os itens / Por planilha) */
+  .view-tabs{display:flex;gap:6px;margin-bottom:14px;}
+  .view-tab{
+    background:transparent;border:1px solid var(--border);color:var(--text-muted);
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;
+    padding:9px 18px;border-radius:8px;cursor:pointer;transition:all .15s;
+  }
+  .view-tab:hover{color:var(--text);border-color:var(--text-muted);}
+  .view-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  /* Cards de grupo (visão "por planilha") */
+  .grupo-card{
+    border-bottom:1px solid var(--border);padding:18px 22px;
+  }
+  .grupo-card:last-child{border-bottom:none;}
+  .grupo-card-topo{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+    cursor:pointer;
+  }
+  .grupo-info h4{margin:0 0 4px;font-size:14px;font-weight:600;}
+  .grupo-info .grupo-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-muted);
+  }
+  .grupo-badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .grupo-lado-direito{text-align:right;flex-shrink:0;}
+  .grupo-valor{font-size:18px;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+  .grupo-itens-count{font-size:11.5px;color:var(--text-muted);margin-top:2px;}
+  .grupo-acoes{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;}
+  .btn-secundario-sm{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;
+    padding:7px 14px;border-radius:6px;cursor:pointer;
+  }
+  .btn-secundario-sm:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-relatorio{
+    background:var(--accent);border:1px solid var(--accent);color:#fff;
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;
+    padding:7px 14px;border-radius:6px;cursor:pointer;
+  }
+  .btn-relatorio:hover{background:#5B9DFF;}
+  .btn-excluir{background:transparent;color:var(--erro);border:1px solid var(--erro);border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;margin-left:8px;}
+  .btn-excluir:hover{background:var(--erro);color:#fff;}
+  .btn-excluir:disabled{opacity:0.5;cursor:wait;}
+  .btn-excluir-item{background:transparent;color:var(--erro);border:1px solid transparent;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-left:6px;}
+  .btn-excluir-item:hover{border-color:var(--erro);}
+  .btn-relatorio:disabled{opacity:0.5;cursor:wait;}
+  .grupo-itens-expandido{
+    margin-top:14px;border-top:1px dashed var(--border);padding-top:14px;
+    display:none;
+  }
+  .grupo-itens-expandido.aberto{display:block;}
+  .grupo-item-linha{
+    display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12.5px;
+    border-bottom:1px solid var(--surface-2);
+  }
+  .grupo-item-linha:last-child{border-bottom:none;}
+  .grupo-item-linha .produto{color:var(--text);}
+  .grupo-item-linha .produto .codigo{color:var(--text-muted);font-family:'IBM Plex Mono',monospace;font-size:11px;}
+  .chevron{transition:transform .15s;color:var(--text-muted);font-size:12px;}
+  .chevron.aberto{transform:rotate(90deg);}
+
+  /* Orders table */
+  .table-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .table-card h3{margin:0;padding:18px 22px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border);}
+  .table-header-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;border-bottom:1px solid var(--border);
+  }
+  .table-header-actions{display:flex;gap:10px;align-items:center;}
+  #filtroStatus{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 10px;border-radius:6px;
+  }
+  .campo-busca{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 10px;border-radius:6px;min-width:210px;
+  }
+  .campo-busca:focus{outline:none;border-color:var(--accent);}
+  .chip-pedido{
+    background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);
+    font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .vend-sel{display:grid;grid-template-columns:100px 1fr 150px;gap:6px;width:100%;}
+  .vend-sel label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;}
+  .vend-sel input{background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 8px;border-radius:6px;min-width:0;text-transform:none;letter-spacing:0;}
+  .vend-sel input:focus{outline:none;border-color:var(--accent);}
+  .vend-sel.invalido input{border-color:var(--erro);}
+  .upload-opcoes{display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin:18px 0 0;}
+  .upload-opcoes .vend-wrap{min-width:420px;max-width:640px;flex:1;}
+  .cliente-bloco{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:6px;}
+  .cliente-bloco .nome{font-size:14px;font-weight:600;}
+  .cliente-bloco .linha{font-size:12px;color:var(--text-muted);margin-top:3px;}
+  .cliente-bloco .mono{color:var(--text);}
+  .timer-importacao{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:12px 18px;margin-bottom:28px;}
+  .timer-importacao .relogio{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:var(--accent);min-width:74px;}
+  .timer-importacao.atrasado .relogio{color:var(--pendente);}
+  .timer-importacao .txt{font-size:13px;color:var(--text);}
+  .timer-importacao .sub{font-size:11px;color:var(--text-muted);display:block;margin-top:2px;}
+  .timer-importacao .barra{flex:1;min-width:120px;height:5px;background:var(--surface-2);border-radius:99px;overflow:hidden;}
+  .timer-importacao .barra > i{display:block;height:100%;background:var(--accent);width:0;transition:width .8s linear;}
+  .timer-importacao.atrasado .barra > i{background:var(--pendente);}
+  .btn-importar,.btn-sec{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer;}
+  .btn-importar{background:var(--processado);border:1px solid var(--processado);color:#06210f;}
+  .btn-importar:disabled{opacity:.55;cursor:default;}
+  .btn-sec{background:transparent;border:1px solid var(--border);color:var(--text-muted);}
+  .btn-sec:hover{border-color:var(--accent);color:var(--text);}
+  .manifest-acoes{display:flex;align-items:center;gap:12px;padding-left:68px;flex-wrap:wrap;}
+  .manifest-acoes .info{font-size:12px;color:var(--text-muted);}
+  @media (max-width:520px){ .manifest-acoes{padding-left:0;} }
+  .link-pedido{color:var(--accent);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap;}
+  .link-pedido:hover{text-decoration:underline;}
+  .filtros-grupos{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .danger-link{
+    background:transparent;border:1px solid var(--erro);color:var(--erro);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;
+    padding:7px 14px;border-radius:6px;cursor:pointer;transition:background .15s;
+  }
+  .danger-link:hover{background:rgba(229,72,77,0.12);}
+  .table-scroll{max-height:480px;overflow-y:auto;}
+  .pagination{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;border-top:1px solid var(--border);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted);
+  }
+  .pagination button{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:6px 14px;border-radius:6px;
+    cursor:pointer;
+  }
+  .pagination button:disabled{opacity:0.35;cursor:not-allowed;}
+  .pagination .pages{display:flex;gap:8px;align-items:center;}
+  table{width:100%;border-collapse:collapse;}
+  th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;
+    letter-spacing:0.06em;color:var(--text-muted);padding:10px 22px;border-bottom:1px solid var(--border);
+    position:sticky;top:0;background:var(--surface);z-index:1;
+  }
+  td{padding:11px 22px;font-size:13px;border-bottom:1px solid var(--surface-2);}
+  tr:last-child td{border-bottom:none;}
+  td.mono, th.mono{font-family:'IBM Plex Mono',monospace;}
+  .badge{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 9px;border-radius:10px;
+    display:inline-block;
+  }
+  .badge.pendente{background:rgba(240,169,62,0.15);color:var(--pendente);}
+  .badge.processado{background:rgba(52,199,122,0.15);color:var(--processado);}
+  .badge.erro{background:rgba(229,72,77,0.15);color:var(--erro);}
+  .empty-state{padding:32px 22px;text-align:center;color:var(--text-muted);font-size:13px;}
+
+  .obs-input{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:6px 9px;border-radius:6px;
+    width:170px;transition:border-color .15s, background .15s;
+  }
+  .obs-input::placeholder{color:var(--text-muted);opacity:0.7;}
+  .obs-input:focus{outline:none;border-color:var(--accent);}
+  .obs-input.obs-saving{border-color:var(--pendente);}
+  .obs-input.obs-saved{border-color:var(--processado);background:rgba(52,199,122,0.08);}
+
+  .detalhes-btn{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--accent);
+    font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;
+    padding:5px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;
+  }
+  .detalhes-btn:hover{background:var(--accent-dim);color:#fff;}
+
+  /* Modal de detalhes do pedido */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(6,10,15,0.65);
+    align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+  }
+  .modal-header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 22px;border-bottom:1px solid var(--border);
+  }
+  .modal-header h3{margin:0;font-size:15px;font-weight:600;}
+  .modal-close{
+    background:none;border:none;color:var(--text-muted);font-size:16px;cursor:pointer;
+    padding:4px 8px;border-radius:6px;
+  }
+  .modal-close:hover{background:var(--surface-2);color:var(--text);}
+  .modal-body{padding:20px 22px;}
+  .modal-section-title{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--accent);margin:18px 0 10px;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .modal-section-title:first-child{margin-top:0;}
+  .modal-hint{
+    text-transform:none;letter-spacing:normal;color:var(--text-muted);font-size:11px;
+  }
+  .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .modal-grid label{
+    display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-muted);
+  }
+  .modal-grid-full{grid-column:1 / -1;}
+  .modal-grid input, .modal-grid select{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:6px;
+  }
+  .texto-secundario{color:var(--text-muted);font-size:13px;}
+  .manifest-row-pedido{flex-direction:column;align-items:stretch;gap:12px;}
+  .manifest-row-topo{display:flex;align-items:center;gap:12px;}
+  .manifest-pedido-campos{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    padding-left:68px; /* alinha com o texto do carimbo acima */
+  }
+  .manifest-pedido-campos .vend-campo{grid-column:1 / -1;}
+  .manifest-pedido-campos label{
+    display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text-muted);
+  }
+  .manifest-pedido-campos input{
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:6px;
+  }
+  @media (max-width:520px){ .manifest-pedido-campos{grid-template-columns:1fr;padding-left:0;} }
+  .modal-footer{
+    display:flex;justify-content:flex-end;gap:10px;
+    padding:16px 22px;border-top:1px solid var(--border);
+  }
+  .secondary-btn{
+    background:transparent;border:1px solid var(--border);color:var(--text-muted);
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;
+    padding:9px 18px;border-radius:8px;cursor:pointer;
+  }
+  .secondary-btn:hover{color:var(--text);border-color:var(--text-muted);}
+  @media (max-width:520px){ .modal-grid{grid-template-columns:1fr;} }
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+    padding:12px 20px;font-size:13px;display:none;box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  }
+  .toast.error{border-color:var(--erro);color:var(--erro);}
+
+  @media (max-width:640px){
+    .status-strip{grid-template-columns:1fr;}
+    header{flex-direction:column;align-items:flex-start;gap:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="brand-eyebrow">Maystar · Logística de Pedidos</p>
+      <h1>Portal de Pedidos</h1>
+      <p class="subtitle">Envie a planilha e acompanhe a fila de importação</p>
+    </div>
+    <div class="settings">
+      <div>
+        <label>Endereço da API</label>
+        <input type="text" id="apiBase" value="">
+      </div>
+    </div>
+  </header>
+
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+    <div class="icon">📋</div>
+    <div class="main-text">Arraste a planilha aqui ou clique para selecionar</div>
+    <div class="sub-text">Formatos aceitos: .xlsx, .xls, .csv</div>
+    <div id="fileChip"></div>
+  </div>
+  <div class="upload-opcoes">
+    <label style="display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em">Filial
+      <select id="filialSelect" class="campo-busca" style="min-width:140px"></select>
+    </label>
+    <div class="vend-wrap">
+      <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Vendedor (opcional — se vazio, usa o Representante da planilha)</div>
+      <div id="vendUpload"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="uploadBtn" disabled>Enviar planilha</button>
+  </div>
+
+  <div class="status-strip">
+    <div class="status-card pendente">
+      <div class="label">Na fila</div>
+      <div class="value" id="countPendente">—</div>
+    </div>
+    <div class="status-card processado">
+      <div class="label">Importados</div>
+      <div class="value" id="countProcessado">—</div>
+    </div>
+    <div class="status-card erro">
+      <div class="label">Com erro</div>
+      <div class="value" id="countErro">—</div>
+    </div>
+    <div class="status-card valor">
+      <div class="label">Valor na fila</div>
+      <div class="value" id="valorPendente" style="font-size:22px;">—</div>
+    </div>
+  </div>
+  <div class="timer-importacao" id="timerImportacao">
+    <span class="relogio" id="timerRelogio">--:--</span>
+    <span class="txt" id="timerTexto">Carregando...<span class="sub" id="timerSub"></span></span>
+    <span class="barra"><i id="timerBarra"></i></span>
+  </div>
+
+  <div class="manifest" id="manifest">
+    <div class="manifest-header">
+      <h3>Conferência do envio</h3>
+      <span class="meta" id="manifestMeta"></span>
+    </div>
+    <div id="manifestBody"></div>
+  </div>
+
+  <div class="view-tabs">
+    <button class="view-tab active" id="tabTodos">Todos os itens</button>
+    <button class="view-tab" id="tabPorPlanilha">Pedidos enviados</button>
+  </div>
+
+  <div class="table-card" id="cardTodos">
+    <div class="table-header-row">
+      <h3 style="border:none;padding:0;">Pedidos</h3>
+      <div class="table-header-actions">
+        <span id="chipPedido" class="chip-pedido" style="display:none"></span>
+        <input type="search" id="buscaItens" class="campo-busca" placeholder="Buscar pedido, cliente, produto...">
+        <select id="filtroStatus">
+          <option value="">Todos os status</option>
+          <option value="pendente">Na fila</option>
+          <option value="processado">Importados</option>
+          <option value="erro">Com erro</option>
+        </select>
+        <button class="danger-link" id="limparBtn">Limpar fila</button>
+      </div>
+    </div>
+    <div class="table-scroll" id="ordersTableWrap">
+      <div class="empty-state">Nenhum pedido carregado ainda. Envie uma planilha acima.</div>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <div class="table-card" id="cardPorPlanilha" style="display:none;">
+    <div class="table-header-row">
+      <h3 style="border:none;padding:0;">Pedidos enviados <span id="totalGrupos" style="color:var(--text-muted);font-weight:400;font-size:13px"></span></h3>
+      <div class="filtros-grupos">
+        <input type="search" id="buscaGrupos" class="campo-busca" placeholder="Buscar pedido, cliente, CNPJ...">
+        <select id="filtroFilialGrupos" class="campo-busca" style="min-width:0"><option value="">Todas as filiais</option></select>
+        <select id="filtroStatusGrupos" class="campo-busca" style="min-width:0">
+          <option value="">Todos os status</option>
+          <option value="pendente">Na fila</option>
+          <option value="processado">Importados</option>
+          <option value="erro">Com erro</option>
+        </select>
+      </div>
+    </div>
+    <div id="gruposWrap">
+      <div class="empty-state">Nenhuma planilha enviada ainda.</div>
+    </div>
+    <div class="pagination" id="paginationGrupos"></div>
+  </div>
+
+</div>
+
+<datalist id="listaCondPagamento"></datalist>
+<datalist id="listaVendCodigo"></datalist>
+<datalist id="listaVendNome"></datalist>
+<datalist id="listaVendCnpj"></datalist>
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Detalhes do pedido <span id="modalPedidoId" class="mono"></span></h3>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-title">Cliente <span class="modal-hint">(vem da planilha)</span></div>
+      <div class="cliente-bloco" id="blocoCliente"></div>
+      <div class="modal-section-title">Cabeçalho do pedido <span class="modal-hint">(vale para todos os itens desta planilha)</span></div>
+      <div class="modal-grid">
+        <label class="modal-grid-full">Observações
+          <input type="text" id="campoObservacoes" placeholder="Ex: NF 12345 / pedido cliente 987 / 3 caixas">
+        </label>
+        <label style="grid-column:1 / -1">Vendedor
+          <div id="campoVendedorHost"></div>
+        </label>
+        <label>Cond. Pagamento
+          <input type="text" id="campoCondPagamento" list="listaCondPagamento" placeholder="Digite o código ou os dias (ex.: 023 ou 20/30/40)" autocomplete="off">
+        </label>
+        <label>Nr. Pedido Cliente
+          <input type="text" id="campoNrPedidoCliente" placeholder="Se o cliente informou um">
+        </label>
+        <label>Transportadora
+          <input type="text" id="campoTransportadora" placeholder="Nome da transportadora">
+        </label>
+        <label>Tipo Frete
+          <select id="campoTipoFrete">
+            <option value="CIF">CIF</option>
+            <option value="FOB">FOB</option>
+          </select>
+        </label>
+        <label>Redespacho
+          <select id="campoRedespacho">
+            <option value="Não">Não</option>
+            <option value="Sim">Sim</option>
+          </select>
+        </label>
+        <label>Redespacho Por Conta de
+          <select id="campoRedespachoPorContaDe">
+            <option value="Destinatário">Destinatário</option>
+            <option value="Remetente">Remetente</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-section-title">Item do pedido <span class="modal-hint">(só este produto)</span></div>
+      <div class="modal-grid">
+        <label>Preço de Tabela (R$)
+          <input type="number" step="0.01" id="campoPrcTabela" placeholder="0,00">
+        </label>
+        <label>Diferença (%)
+          <input type="number" step="0.01" id="campoDifPercentual" placeholder="0,00">
+        </label>
+        <label>Operação
+          <select id="campoOperacao">
+            <option value="Venda">Venda</option>
+            <option value="Bonificação">Bonificação</option>
+            <option value="Troca">Troca</option>
+            <option value="Devolução">Devolução</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="secondary-btn" id="modalCancelar">Cancelar</button>
+      <button class="primary" id="modalSalvar">Salvar detalhes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const fileChip = document.getElementById('fileChip');
+const uploadBtn = document.getElementById('uploadBtn');
+const apiBaseInput = document.getElementById('apiBase');
+let selectedFile = null;
+
+// Preenche o endereço da API automaticamente com base em como esta página foi
+// acessada (ex: http://192.168.1.152:8000), em vez de assumir "localhost".
+// Isso garante que funcione tanto localmente quanto quando outras pessoas
+// acessam pelo IP da máquina/servidor onde a API está rodando.
+apiBaseInput.value = window.location.origin;
+
+function apiBase(){
+  return apiBaseInput.value.replace(/\/$/, '');
+}
+
+function showToast(msg, isError=false){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '');
+  t.style.display = 'block';
+  setTimeout(()=> t.style.display='none', 4500);
+}
+
+dropzone.addEventListener('click', ()=> fileInput.click());
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', ()=> dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  if(e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => {
+  if(e.target.files.length) setFile(e.target.files[0]);
+});
+
+function setFile(file){
+  selectedFile = file;
+  fileChip.innerHTML = `<div class="filename-chip">📄 ${file.name}</div>`;
+  uploadBtn.disabled = false;
+}
+
+async function carregarFiliais(){
+  const sel = document.getElementById('filialSelect');
+  try{
+    const res = await fetch(`${apiBase()}/filiais`);
+    const data = await res.json();
+    FILIAIS_UI = {};
+    const lista = (data.filiais || []).map(normFilial);
+    lista.forEach(f => FILIAIS_UI[f.codigo] = f);
+    sel.innerHTML = lista.map(f => `<option value="${f.codigo}">${f.nome}${f.cnpj ? ' · ' + f.cnpj : ''}</option>`).join('');
+    if(typeof loadOrders === 'function') loadOrders(paginaAtual);
+  } catch(e){ /* sem filiais: o upload vai acusar erro */ }
+}
+carregarFiliais();
+
+const seletorUpload = criarSeletorVendedor(document.getElementById('vendUpload'));
+
+async function enviarPlanilha(forcar){
+  if(!selectedFile) return;
+  if(!seletorUpload.valido()){ showToast('Corrija o vendedor (escolha uma opção da lista) ou deixe vazio.', true); return; }
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = 'Enviando...';
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+  formData.append('filial', document.getElementById('filialSelect').value);
+  if(seletorUpload.codigo) formData.append('vendedor', seletorUpload.codigo);
+  formData.append('forcar', forcar ? 'true' : 'false');
+
+  try{
+    const res = await fetch(`${apiBase()}/upload`, { method:'POST', body: formData });
+    const data = await res.json();
+
+    if(!res.ok){
+      const det = Array.isArray(data.detail) ? 'Selecione a filial antes de enviar.' : data.detail;
+      showToast(det || 'Erro ao enviar planilha', true);
+    } else {
+      if((data.duplicados || []).length && !forcar && data.importados_com_sucesso === 0){
+        const d = data.duplicados[0];
+        if(confirm(`Esta planilha (${d.cliente}) já foi enviada como ${d.ja_importado_como}.\n\nEnviar mesmo assim, criando um novo pedido?`)){
+          return await enviarPlanilha(true);
+        }
+        showToast('Envio cancelado: pedido duplicado.', true);
+        return;
+      }
+      renderManifest(data);
+      showToast(`Envio concluído: ${data.importados_com_sucesso} importados, ${data.linhas_com_erro} com erro`);
+      loadStatus();
+      loadOrders();
+      if(document.getElementById('cardPorPlanilha').style.display !== 'none'){
+        loadGrupos(0); // se a aba "por planilha" estiver aberta, atualiza ela também
+      }
+    }
+  } catch(err){
+    showToast('Não foi possível conectar à API. Verifique o endereço.', true);
+  } finally {
+    uploadBtn.disabled = false;
+    uploadBtn.textContent = 'Enviar planilha';
+  }
+}
+uploadBtn.addEventListener('click', ()=> enviarPlanilha(false));
+
+function renderManifest(data){
+  const manifest = document.getElementById('manifest');
+  const body = document.getElementById('manifestBody');
+  const meta = document.getElementById('manifestMeta');
+  meta.textContent = `${data.arquivo} · ${data.abas_processadas} aba(s)`;
+
+  let rows = '';
+  (data.resumo_por_aba || []).forEach(aba=>{
+    const temItens = aba.itens_pedidos > 0;
+    rows += `<div class="manifest-row manifest-row-pedido">
+      <div class="manifest-row-topo">
+        <span class="stamp ${temItens ? 'ok' : 'fail'}">${temItens ? 'OK' : 'VAZIO'}</span>
+        <span class="detail">${aba.cliente || aba.aba}${documentosTexto(aba) ? `<span style="color:var(--text-muted);font-size:12px;display:block;margin-top:2px">${escHtml(documentosTexto(aba))}</span>` : ''}<span style="color:var(--text-muted);font-size:12px;display:block;margin-top:2px">
+          ${aba.codigo_pedido ? '<b>' + aba.codigo_pedido + '</b> · ' + filialTexto(aba.filial) + ' · ' : ''}aba "${aba.aba}" · ${aba.itens_pedidos} item(ns) com quantidade pedida</span>${enderecoTexto(aba) ? `<span style="color:var(--text-muted);font-size:12px;display:block;margin-top:2px">📍 ${escHtml(enderecoTexto(aba))}</span>` : ''}</span>
+      </div>
+      ${temItens && aba.grupo_pedido ? `
+      <div class="manifest-pedido-campos">
+        <label>Observações (NF, pedido do cliente, volume...)
+          <input type="text" class="pedido-obs-input" data-grupo="${aba.grupo_pedido}" placeholder="Ex: NF 12345 / 3 caixas">
+        </label>
+        <div class="vend-campo" style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text-muted)">Vendedor
+          <div class="vend-host" data-grupo="${aba.grupo_pedido}" data-vendedor="${aba.vendedor || ''}"></div>
+        </div>
+        <label>Cond. Pagamento
+          <input type="text" class="pedido-cond-input" list="listaCondPagamento" data-grupo="${aba.grupo_pedido}" placeholder="Código ou dias (ex.: 023 ou 20/30/40)" autocomplete="off">
+        </label>
+      </div>
+      </div>` : ''}
+    </div>`;
+  });
+  (data.detalhes_erros || []).forEach(erro=>{
+    rows += `<div class="manifest-row">
+      <span class="stamp fail">ERRO</span>
+      <span class="detail">${erro.linha ? 'Linha ' + erro.linha : 'Arquivo'}<span class="motivo">${erro.motivo}</span></span>
+    </div>`;
+  });
+
+  body.innerHTML = rows;
+  manifest.style.display = 'block';
+
+  // Seletor de vendedor de cada pedido (já vem preenchido se o Representante casou com a lista)
+  body.querySelectorAll('.vend-host').forEach(host => {
+    const sel = criarSeletorVendedor(host, (api) => enfileirar(async () => {
+      try{
+        const res = await fetch(`${apiBase()}/pedidos/grupo/${host.dataset.grupo}/detalhes`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vendedor: api.codigo }),
+        });
+        if(!res.ok){ const d = await res.json(); showToast(d.detail || 'Erro ao salvar vendedor', true); return; }
+        showToast('Vendedor salvo para este pedido.');
+        loadOrders(paginaAtual);
+      } catch(e){ showToast('Não foi possível salvar o vendedor (conexão com a API).', true); }
+    }));
+    sel.set(host.dataset.vendedor);
+  });
+
+  // Salva ao sair do campo — aplica para TODOS os itens desse pedido de uma vez
+  body.querySelectorAll('.pedido-obs-input').forEach(input => {
+    const salvar = () => enfileirar(() => salvarObservacaoGrupo(input));
+    input.addEventListener('blur', salvar);
+    input.addEventListener('keydown', e => { if(e.key === 'Enter'){ input.blur(); } });
+  });
+  body.querySelectorAll('.pedido-cond-input').forEach(input => {
+    const salvar = () => enfileirar(() => salvarCondPagamentoGrupo(input));
+    input.addEventListener('blur', salvar);
+    input.addEventListener('keydown', e => { if(e.key === 'Enter'){ input.blur(); } });
+  });
+}
+
+async function loadStatus(){
+  try{
+    const [rs, rp] = await Promise.all([
+      fetch(`${apiBase()}/pedidos/status`),
+      fetch(`${apiBase()}/pedidos/todos?status=pendente&limit=5000&offset=0`),
+    ]);
+    const data = await rs.json();
+    const pendentes = (await rp.json()).itens || [];
+    // os "pendentes" já enviados antes do último horário cheio de 15 min são mostrados como importados
+    let naFila = 0, viraramImportados = 0, valorNaFila = 0;
+    pendentes.forEach(p => {
+      if(jaImportadoVisual(p.importado_em)) viraramImportados++;
+      else { naFila++; valorNaFila += Number(p.valor_final != null ? p.valor_final : (p.valor_total || 0)); }
+    });
+    document.getElementById('countPendente').textContent = naFila;
+    document.getElementById('countProcessado').textContent = (data.contagem.processado || 0) + viraramImportados;
+    document.getElementById('countErro').textContent = data.contagem.erro || 0;
+    document.getElementById('valorPendente').textContent =
+      'R$ ' + valorNaFila.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  } catch(err){
+    // silencioso: se a API não estiver acessível ainda, mantém os traços
+  }
+}
+
+// Estado de paginação da tabela
+// Linha de endereço: "Rua X, 123 · Centro · Cidade/UF · CEP 36400-000" (só o que estiver preenchido)
+function enderecoTexto(o){
+  const cidadeUf = [o.cidade, o.uf].filter(Boolean).join('/');
+  return [o.endereco, o.bairro, cidadeUf, o.cep ? 'CEP ' + o.cep : ''].filter(Boolean).join(' · ');
+}
+// "CNPJ/CPF 06.205.956/0001-06 · I.E. 123" (só o que estiver preenchido)
+function documentosTexto(o){
+  return [o.cnpj_cpf ? 'CNPJ/CPF ' + o.cnpj_cpf : '', o.ie ? 'I.E. ' + o.ie : ''].filter(Boolean).join(' · ');
+}
+// Rótulos de status mostrados na tela (os valores internos continuam: pendente | processado | erro)
+const STATUS_ROTULO = { pendente:'na fila', processado:'importado', erro:'erro' };
+const statusRotulo = (st) => STATUS_ROTULO[st] || st;
+
+// Fila de salvamentos: mantém a ordem dos salvamentos dos campos (cond. pagamento, vendedor, obs.) terminarem de salvar
+let filaSalvamentos = Promise.resolve();
+const enfileirar = (fn) => (filaSalvamentos = filaSalvamentos.then(fn, fn));
+
+// --- Timer e status "importado": efeito apenas VISUAL, calculado aqui no navegador. ---
+// A cada 15 minutos (:00, :15, :30, :45) os pedidos que estavam "na fila" passam a ser MOSTRADOS como
+// "importado". Nada é gravado no servidor: o banco e a API da LODISA continuam exatamente iguais.
+const INTERVALO_MS = 15 * 60 * 1000;
+const ultimoTick = () => Math.floor(Date.now() / INTERVALO_MS) * INTERVALO_MS;
+const proximoTick = () => ultimoTick() + INTERVALO_MS;
+const parseUtc = (iso) => iso ? Date.parse(String(iso).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(iso)) ? '' : 'Z')) : NaN;
+// o pedido já "passou" por uma importação se foi enviado ANTES do último horário cheio de 15 min
+const jaImportadoVisual = (importadoEm) => { const t = parseUtc(importadoEm); return !isNaN(t) && t < ultimoTick(); };
+const statusVisual = (status, importadoEm) => (status === 'pendente' && jaImportadoVisual(importadoEm)) ? 'processado' : status;
+
+const mmss = (ms) => { const t = Math.max(0, Math.round(ms/1000)); return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); };
+let _ultimoTickVisto = ultimoTick();
+function renderTimer(){
+  const rel = document.getElementById('timerRelogio'), txt = document.getElementById('timerTexto'),
+        sub = document.getElementById('timerSub'), barra = document.getElementById('timerBarra');
+  if(!rel) return;
+  const prox = proximoTick(), diff = prox - Date.now();
+  const hora = (ms) => new Date(ms).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  rel.textContent = mmss(diff);
+  txt.firstChild.textContent = 'Tempo para a próxima importação';
+  barra.style.width = Math.min(100, Math.max(0, 100 * (1 - diff / INTERVALO_MS))) + '%';
+  sub.textContent = 'Às ' + hora(prox) + ' os pedidos da fila viram "importado" · última importação às ' + hora(ultimoTick());
+  if(ultimoTick() !== _ultimoTickVisto){          // virou o horário: atualiza a tela
+    _ultimoTickVisto = ultimoTick();
+    atualizarTela();
+  }
+}
+setInterval(renderTimer, 1000);
+
+function atualizarTela(){
+  loadStatus();
+  loadOrders(paginaAtual);
+  if(document.getElementById('tabPorPlanilha').classList.contains('active')) loadGrupos(paginaGruposAtual);
+}
+
+// A cada 30 s confere se algo mudou de verdade no servidor (ex.: a LODISA confirmou um pedido)
+let _assinaturaStatus = '';
+async function atualizarAutomatico(){
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/status`);
+    if(!res.ok) return;
+    const d = await res.json();
+    const assinatura = JSON.stringify(d.contagem);
+    if(_assinaturaStatus && assinatura !== _assinaturaStatus) atualizarTela(); else loadStatus();
+    _assinaturaStatus = assinatura;
+  } catch(e){}
+}
+setInterval(atualizarAutomatico, 30000);
+
+let FILIAIS_UI = {};   // { '7504': {codigo, estado, cnpj, nome} }
+const filialTexto = (cod) => !cod ? '' : (FILIAIS_UI[cod] ? FILIAIS_UI[cod].nome : cod);
+const normFilial = (f) => (typeof f === 'string') ? { codigo: f, nome: f, cnpj: '' } : f;
+const escHtml = (t) => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// --- Vendedores: 3 campos ligados (código / nome / CNPJ). Escolher em um preenche os outros ---
+let VEND = {};   // { '097579': {codigo, nome, nome_reduzido, cnpj, cnpj_formatado, ...} }
+const _norm = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+const vendNome = (v) => v.nome + (v.nome_reduzido ? ` (${v.nome_reduzido})` : '');
+const vendCurto = (cod) => !cod ? '' : (VEND[cod] ? (VEND[cod].nome_reduzido || VEND[cod].nome) : cod);
+
+function resolverVendedor(campo, texto){
+  const t = (texto || '').trim();
+  if(!t) return null;
+  const lista = Object.values(VEND);
+  if(campo === 'codigo'){
+    if(VEND[t]) return VEND[t];
+    if(/^\d{1,6}$/.test(t)) return VEND[t.padStart(6,'0')] || null;
+    return null;
+  }
+  if(campo === 'cnpj'){
+    const d = t.replace(/\D/g,'');
+    return lista.find(v => v.cnpj === d) || null;
+  }
+  const n = _norm(t);
+  let achados = lista.filter(v => _norm(vendNome(v)) === n || _norm(v.nome) === n || _norm(v.nome_reduzido) === n);
+  if(achados.length === 1) return achados[0];
+  achados = lista.filter(v => _norm(vendNome(v)).includes(n));
+  return achados.length === 1 ? achados[0] : null;
+}
+
+function criarSeletorVendedor(host, onChange){
+  host.innerHTML = `
+    <div class="vend-sel">
+      <label>Código<input type="text" data-campo="codigo" list="listaVendCodigo" placeholder="Código" autocomplete="off"></label>
+      <label>Nome<input type="text" data-campo="nome" list="listaVendNome" placeholder="Nome ou nome reduzido" autocomplete="off"></label>
+      <label>CNPJ / CPF<input type="text" data-campo="cnpj" list="listaVendCnpj" placeholder="CNPJ" autocomplete="off"></label>
+    </div>`;
+  const box = host.querySelector('.vend-sel');
+  const inp = {};
+  box.querySelectorAll('input').forEach(i => inp[i.dataset.campo] = i);
+  const api = {
+    codigo: '',        // código válido selecionado ('' = nenhum)
+    textoLivre: '',    // valor antigo (texto livre, sem código) mostrado só para leitura
+    set(valor){
+      const v = VEND[valor];
+      api.textoLivre = '';
+      if(v){ api.preencher(v); }
+      else {
+        api.codigo = '';
+        inp.codigo.value = ''; inp.cnpj.value = '';
+        inp.nome.value = valor || '';
+        api.textoLivre = valor || '';
+      }
+      box.classList.remove('invalido');
+    },
+    preencher(v){
+      api.codigo = v.codigo; api.textoLivre = '';
+      inp.codigo.value = v.codigo; inp.nome.value = vendNome(v); inp.cnpj.value = v.cnpj_formatado;
+      box.classList.remove('invalido');
+    },
+    limpar(){ api.codigo=''; api.textoLivre=''; inp.codigo.value=''; inp.nome.value=''; inp.cnpj.value=''; box.classList.remove('invalido'); },
+    // true se o conteúdo atual é válido (vazio ou um vendedor da lista)
+    valido(){ return !box.classList.contains('invalido'); },
+  };
+  Object.values(inp).forEach(i => {
+    i.addEventListener('change', () => {
+      if(!i.value.trim()){ if(!inp.codigo.value && !inp.nome.value && !inp.cnpj.value){ api.limpar(); onChange && onChange(api); } return; }
+      const v = resolverVendedor(i.dataset.campo, i.value);
+      if(v){ api.preencher(v); onChange && onChange(api); }
+      else { box.classList.add('invalido'); api.codigo = null; showToast('Vendedor não encontrado. Escolha uma opção da lista.', true); }
+    });
+  });
+  host._seletor = api;
+  return api;
+}
+
+async function carregarVendedores(){
+  try{
+    const res = await fetch(`${apiBase()}/vendedores`);
+    const data = await res.json();
+    VEND = {};
+    (data.vendedores || []).forEach(v => VEND[v.codigo] = v);
+    const vs = data.vendedores || [];
+    document.getElementById('listaVendCodigo').innerHTML = vs.map(v => `<option value="${v.codigo}" label="${vendNome(v)}"></option>`).join('');
+    document.getElementById('listaVendNome').innerHTML = vs.map(v => `<option value="${vendNome(v)}"></option>`).join('');
+    document.getElementById('listaVendCnpj').innerHTML = vs.map(v => `<option value="${v.cnpj}" label="${v.cnpj_formatado} — ${vendNome(v)}"></option>`).join('');
+    if(typeof loadOrders === 'function') loadOrders(paginaAtual);
+  } catch(e){}
+}
+
+// --- Condições de pagamento: o usuário escolhe pelo código e vê a descrição ---
+let COND_PAG = {};   // { '023': '20/30/40 DIAS', ... }
+const condTexto = (cod) => !cod ? '' : (COND_PAG[cod] ? `${cod} — ${COND_PAG[cod]}` : cod);
+function textoParaCodigo(texto){
+  const t = (texto || '').trim();
+  if(!t) return '';
+  if(COND_PAG[t]) return t;
+  const primeiro = t.split(/\s+—\s+|\s+/)[0];
+  if(COND_PAG[primeiro]) return primeiro;
+  if(/^\d{1,2}$/.test(primeiro) && COND_PAG[primeiro.padStart(3,'0')]) return primeiro.padStart(3,'0');
+  return null; // não reconhecido
+}
+async function carregarCondicoes(){
+  try{
+    const res = await fetch(`${apiBase()}/condicoes-pagamento`);
+    const data = await res.json();
+    COND_PAG = {};
+    (data.condicoes || []).forEach(c => COND_PAG[c.codigo] = c.descricao);
+    document.getElementById('listaCondPagamento').innerHTML =
+      (data.condicoes || []).map(c => `<option value="${c.codigo} — ${c.descricao}"></option>`).join('');
+    if(typeof loadOrders === 'function') loadOrders(paginaAtual);
+  } catch(e){ /* sem lista: campos continuam aceitando só códigos conhecidos pelo servidor */ }
+}
+
+const PAGE_SIZE = 20;
+let condOriginalModal = '';
+let vendOriginalModal = '';
+const seletorModal = criarSeletorVendedor(document.getElementById('campoVendedorHost'));
+let pedidoFiltro = '';   // código do pedido selecionado para filtrar a lista de itens
+let paginaAtual = 0;
+
+async function loadOrders(pagina = 0){
+  paginaAtual = pagina;
+  const filtro = document.getElementById('filtroStatus').value;
+  const busca = document.getElementById('buscaItens').value.trim();
+  const offset = pagina * PAGE_SIZE;
+
+  const chip = document.getElementById('chipPedido');
+  if(pedidoFiltro){
+    chip.textContent = `Pedido ${pedidoFiltro}  ✕`;
+    chip.style.display = '';
+  } else {
+    chip.style.display = 'none';
+  }
+
+  try{
+    // "Na fila" e "Importados" dependem do status VISUAL (horário), então filtram aqui no navegador
+    const filtroVisual = (filtro === 'pendente' || filtro === 'processado');
+    const params = new URLSearchParams(filtroVisual ? { limit: 5000, offset: 0 } : { limit: PAGE_SIZE, offset });
+    if(filtro && !filtroVisual) params.set('status', filtro);
+    if(busca) params.set('busca', busca);
+    if(pedidoFiltro) params.set('pedido', pedidoFiltro);
+
+    const res = await fetch(`${apiBase()}/pedidos/todos?${params.toString()}`);
+    const data = await res.json();
+    const wrap = document.getElementById('ordersTableWrap');
+    let itens = data.itens || [];
+    let total = data.total || 0;
+    if(filtroVisual){
+      itens = itens.filter(p => statusVisual(p.status, p.importado_em) === filtro);
+      total = itens.length;
+      itens = itens.slice(offset, offset + PAGE_SIZE);
+    }
+
+    if(!itens.length){
+      wrap.innerHTML = '<div class="empty-state">Nenhum pedido encontrado para esse filtro.</div>';
+    } else {
+      let rows = itens.map(p => `
+        <tr>
+          <td class="mono">#${p.id}</td>
+          <td class="mono">${p.codigo_pedido ? `<a class="link-pedido" data-pedido="${p.codigo_pedido}" title="Filtrar só os itens deste pedido">${p.codigo_pedido}</a>` : '—'}${p.filial ? `<br><span style="color:var(--text-muted);font-size:11px;font-family:'IBM Plex Sans'">${filialTexto(p.filial)}</span>` : ''}</td>
+          <td>${p.cliente}${p.cnpj_cpf ? `<br><span class="mono" style="color:var(--text-muted);font-size:11px">${p.cnpj_cpf}</span>` : ''}${p.cidade ? `<br><span style="color:var(--text-muted);font-size:11px">${p.cidade}${p.uf ? '/' + p.uf : ''}</span>` : ''}</td>
+          <td class="mono">${p.codigo_produto}<br><span style="color:var(--text-muted);font-size:11px;font-family:'IBM Plex Sans'">${p.descricao_produto || ''}</span></td>
+          <td class="mono">${p.quantidade}</td>
+          <td class="mono">${p.valor_final != null ? 'R$ ' + Number(p.valor_final).toFixed(2) : '—'}</td>
+          <td class="texto-secundario">${condTexto(p.cond_pagamento) || '—'}</td>
+          <td><span class="badge ${statusVisual(p.status, p.importado_em)}">${statusRotulo(statusVisual(p.status, p.importado_em))}</span></td>
+          <td style="white-space:nowrap"><button class="detalhes-btn" data-id="${p.id}">Detalhes</button><button class="btn-excluir-item" data-id="${p.id}" data-status="${p.status}" title="Excluir este item">🗑</button></td>
+        </tr>
+      `).join('');
+      wrap.innerHTML = `
+        <table>
+          <thead><tr>
+            <th class="mono">ID</th><th class="mono">Pedido</th><th>Cliente</th><th class="mono">Produto</th><th class="mono">Qtd.</th><th class="mono">Valor</th><th>Cond. Pagamento</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+
+      wrap.querySelectorAll('.link-pedido').forEach(a => {
+        a.addEventListener('click', () => { pedidoFiltro = a.dataset.pedido; loadOrders(0); });
+      });
+
+      // Abre o modal de detalhes do pedido (campos do formulário do fornecedor,
+      // incluindo observações e cond. pagamento — edita o pedido inteiro de uma vez)
+      wrap.querySelectorAll('.btn-excluir-item').forEach(btn => {
+        btn.addEventListener('click', () => excluirItem(btn.dataset.id, btn.dataset.status, btn));
+      });
+      wrap.querySelectorAll('.detalhes-btn').forEach(btn => {
+        btn.addEventListener('click', () => abrirDetalhes(btn.dataset.id, itens.find(p => String(p.id) === btn.dataset.id)));
+      });
+    }
+
+    // Garante que a lista sempre comece mostrando o topo (os pedidos mais
+    // recentes desta página), em vez de manter o scroll onde estava antes.
+    wrap.scrollTop = 0;
+
+    renderPagination(total, pagina);
+  } catch(err){
+    // silencioso
+  }
+}
+
+async function salvarObservacaoGrupo(input){
+  const grupo = input.dataset.grupo;
+  const valorAnterior = input.dataset.valorSalvo ?? '';
+  const valorAtual = input.value;
+
+  if(valorAtual === valorAnterior) return; // nada mudou, não chama a API à toa
+
+  input.classList.add('obs-saving');
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/grupo/${grupo}/observacoes`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ observacoes: valorAtual }),
+    });
+    if(!res.ok){
+      const data = await res.json();
+      showToast(data.detail || 'Erro ao salvar observação', true);
+      return;
+    }
+    input.dataset.valorSalvo = valorAtual;
+    input.classList.remove('obs-saving');
+    input.classList.add('obs-saved');
+    setTimeout(()=> input.classList.remove('obs-saved'), 1200);
+    loadOrders(paginaAtual); // atualiza a tabela abaixo, se necessário
+  } catch(err){
+    showToast('Não foi possível salvar a observação (conexão com a API).', true);
+    input.classList.remove('obs-saving');
+  }
+}
+
+async function salvarCondPagamentoGrupo(input){
+  const grupo = input.dataset.grupo;
+  const valorAnterior = input.dataset.valorSalvo ?? '';
+  const valorAtual = input.value;
+
+  if(valorAtual === valorAnterior) return; // nada mudou, não chama a API à toa
+
+  const codigo = textoParaCodigo(valorAtual);
+  if(codigo === null){
+    showToast('Condição de pagamento não encontrada. Escolha uma opção da lista.', true);
+    input.value = valorAnterior;
+    return;
+  }
+
+  input.classList.add('obs-saving');
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/grupo/${grupo}/detalhes`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cond_pagamento: codigo }),
+    });
+    if(!res.ok){
+      const data = await res.json();
+      showToast(data.detail || 'Erro ao salvar condição de pagamento', true);
+      input.classList.remove('obs-saving');
+      return;
+    }
+    input.value = condTexto(codigo);
+    input.dataset.valorSalvo = input.value;
+    input.classList.remove('obs-saving');
+    input.classList.add('obs-saved');
+    setTimeout(()=> input.classList.remove('obs-saved'), 1200);
+    loadOrders(paginaAtual); // atualiza a tabela abaixo, se necessário
+  } catch(err){
+    showToast('Não foi possível salvar a condição de pagamento (conexão com a API).', true);
+    input.classList.remove('obs-saving');
+  }
+}
+
+function renderPagination(total, pagina){
+  const el = document.getElementById('pagination');
+  if(total === 0){ el.innerHTML = ''; return; }
+
+  const totalPaginas = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const inicio = pagina * PAGE_SIZE + 1;
+  const fim = Math.min(total, (pagina + 1) * PAGE_SIZE);
+
+  el.innerHTML = `
+    <span>${inicio}–${fim} de ${total}</span>
+    <div class="pages">
+      <button id="btnAnterior" ${pagina === 0 ? 'disabled' : ''}>← Anterior</button>
+      <span>Página ${pagina + 1} de ${totalPaginas}</span>
+      <button id="btnProxima" ${pagina + 1 >= totalPaginas ? 'disabled' : ''}>Próxima →</button>
+    </div>
+  `;
+  document.getElementById('btnAnterior')?.addEventListener('click', ()=> loadOrders(pagina - 1));
+  document.getElementById('btnProxima')?.addEventListener('click', ()=> loadOrders(pagina + 1));
+}
+
+document.getElementById('filtroStatus').addEventListener('change', ()=> loadOrders(0));
+document.getElementById('chipPedido').addEventListener('click', ()=>{ pedidoFiltro = ''; loadOrders(0); });
+let _timerBusca;
+document.getElementById('buscaItens').addEventListener('input', ()=>{
+  clearTimeout(_timerBusca);
+  _timerBusca = setTimeout(()=> loadOrders(0), 300);
+});
+
+document.getElementById('limparBtn').addEventListener('click', async ()=>{
+  const apagarTudo = confirm(
+    'Isso vai apagar todos os pedidos que ainda estão NA FILA (ainda não importados). Os já importados e os com erro continuam no histórico.\n\n' +
+    'Clique OK para limpar, ou Cancelar para não fazer nada.'
+  );
+  if(!apagarTudo) return;
+
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/limpar?escopo=pendente`, { method: 'DELETE' });
+    const data = await res.json();
+    if(!res.ok){
+      showToast(data.detail || 'Erro ao limpar a fila', true);
+      return;
+    }
+    showToast(`Fila limpa: ${data.removidos} pedido(s) pendente(s) removido(s)`);
+    loadStatus();
+    loadOrders(0);
+  } catch(err){
+    showToast('Não foi possível conectar à API.', true);
+  }
+});
+
+let pedidoAtualDetalhes = null;
+let grupoAtualDetalhes = null;
+
+function abrirDetalhes(id, pedido){
+  if(!pedido) return;
+  pedidoAtualDetalhes = id;
+  grupoAtualDetalhes = pedido.grupo_pedido || null;
+
+  document.getElementById('modalPedidoId').textContent = `#${id}`;
+  document.getElementById('campoObservacoes').value = pedido.observacoes || '';
+  document.getElementById('blocoCliente').innerHTML =
+    `<div class="nome">${escHtml(pedido.cliente || '—')}</div>` +
+    (documentosTexto(pedido) ? `<div class="linha mono">${escHtml(documentosTexto(pedido))}</div>` : '') +
+    (enderecoTexto(pedido) ? `<div class="linha">📍 ${escHtml(enderecoTexto(pedido))}</div>` : '');
+  vendOriginalModal = pedido.vendedor || '';
+  seletorModal.set(vendOriginalModal);
+  condOriginalModal = condTexto(pedido.cond_pagamento);
+  document.getElementById('campoCondPagamento').value = condOriginalModal;
+  document.getElementById('campoNrPedidoCliente').value = pedido.nr_pedido_cliente || '';
+  document.getElementById('campoTransportadora').value = pedido.transportadora || '';
+  document.getElementById('campoTipoFrete').value = pedido.tipo_frete || 'CIF';
+  document.getElementById('campoRedespacho').value = pedido.redespacho || 'Não';
+  document.getElementById('campoRedespachoPorContaDe').value = pedido.redespacho_por_conta_de || 'Destinatário';
+  document.getElementById('campoPrcTabela').value = pedido.prc_tabela ?? '';
+  document.getElementById('campoDifPercentual').value = pedido.dif_percentual ?? '';
+  document.getElementById('campoOperacao').value = pedido.operacao || 'Venda';
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function fecharModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  pedidoAtualDetalhes = null;
+  grupoAtualDetalhes = null;
+}
+
+document.getElementById('modalClose').addEventListener('click', fecharModal);
+document.getElementById('modalCancelar').addEventListener('click', fecharModal);
+document.getElementById('modalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'modalOverlay') fecharModal();
+});
+
+document.getElementById('modalSalvar').addEventListener('click', async ()=>{
+  if(!pedidoAtualDetalhes) return;
+
+  const numeroOuNull = (valor) => valor === '' ? null : Number(valor);
+
+  // Campos de CABEÇALHO do pedido — valem para todos os itens da mesma planilha.
+  // Se o pedido tem grupo_pedido, aplica a todos de uma vez; senão (registros
+  // antigos, sem grupo), aplica só a este item via o endpoint individual.
+  const observacoes = document.getElementById('campoObservacoes').value;
+  if(!seletorModal.valido()){ showToast('Vendedor não encontrado. Escolha uma opção da lista.', true); return; }
+  const condTextoDigitado = document.getElementById('campoCondPagamento').value;
+  let condCodigo = textoParaCodigo(condTextoDigitado);
+  if(condCodigo === null){
+    if(condTextoDigitado === condOriginalModal){
+      condCodigo = ''; // valor antigo (texto livre) que não mudou: não reenvia
+    } else {
+      showToast('Condição de pagamento não encontrada. Escolha uma opção da lista.', true);
+      return;
+    }
+  }
+  const cabecalho = {
+    vendedor: seletorModal.codigo || null,   // texto antigo sem código não é reenviado
+    cond_pagamento: condCodigo || null,
+    nr_pedido_cliente: document.getElementById('campoNrPedidoCliente').value || null,
+    transportadora: document.getElementById('campoTransportadora').value || null,
+    tipo_frete: document.getElementById('campoTipoFrete').value,
+    redespacho: document.getElementById('campoRedespacho').value,
+    redespacho_por_conta_de: document.getElementById('campoRedespachoPorContaDe').value,
+  };
+
+  // Campos de ITEM — só este produto específico.
+  const item = {
+    prc_tabela: numeroOuNull(document.getElementById('campoPrcTabela').value),
+    dif_percentual: numeroOuNull(document.getElementById('campoDifPercentual').value),
+    operacao: document.getElementById('campoOperacao').value,
+  };
+
+  try{
+    const urlCabecalhoDetalhes = grupoAtualDetalhes
+      ? `${apiBase()}/pedidos/grupo/${grupoAtualDetalhes}/detalhes`
+      : `${apiBase()}/pedidos/${pedidoAtualDetalhes}/detalhes`;
+    const urlObservacoes = grupoAtualDetalhes
+      ? `${apiBase()}/pedidos/grupo/${grupoAtualDetalhes}/observacoes`
+      : `${apiBase()}/pedidos/${pedidoAtualDetalhes}/observacoes`;
+
+    const chamadas = [
+      fetch(urlCabecalhoDetalhes, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cabecalho),
+      }),
+      fetch(urlObservacoes, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ observacoes }),
+      }),
+      // Campos de item sempre vão pelo endpoint individual (por id), nunca por grupo.
+      fetch(`${apiBase()}/pedidos/${pedidoAtualDetalhes}/detalhes`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item),
+      }),
+    ];
+
+    const respostas = await Promise.all(chamadas);
+    const comErro = respostas.find(r => !r.ok);
+    if(comErro){
+      const data = await comErro.json();
+      showToast(data.detail || 'Erro ao salvar detalhes', true);
+      return;
+    }
+
+    showToast(grupoAtualDetalhes
+      ? 'Detalhes salvos — cabeçalho aplicado a todos os itens deste pedido'
+      : 'Detalhes salvos com sucesso');
+    fecharModal();
+    loadOrders(paginaAtual);
+  } catch(err){
+    showToast('Não foi possível conectar à API.', true);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Visão "Por planilha" — cada card representa um pedido inteiro (uma aba
+// enviada), com resumo, itens expansíveis e botão de baixar o relatório PDF.
+// ---------------------------------------------------------------------------
+
+const PAGE_SIZE_GRUPOS = 15;
+let paginaGruposAtual = 0;
+
+document.getElementById('tabTodos').addEventListener('click', ()=>{
+  document.getElementById('tabTodos').classList.add('active');
+  document.getElementById('tabPorPlanilha').classList.remove('active');
+  document.getElementById('cardTodos').style.display = '';
+  document.getElementById('cardPorPlanilha').style.display = 'none';
+});
+
+document.getElementById('tabPorPlanilha').addEventListener('click', ()=>{
+  document.getElementById('tabPorPlanilha').classList.add('active');
+  document.getElementById('tabTodos').classList.remove('active');
+  document.getElementById('cardPorPlanilha').style.display = '';
+  document.getElementById('cardTodos').style.display = 'none';
+  loadGrupos(0);
+});
+
+(async function carregarFiliaisFiltro(){
+  try{
+    const res = await fetch(`${apiBase()}/filiais`);
+    const data = await res.json();
+    const sel = document.getElementById('filtroFilialGrupos');
+    (data.filiais || []).map(normFilial).forEach(f => sel.insertAdjacentHTML('beforeend', `<option value="${f.codigo}">${f.nome}</option>`));
+  } catch(e){}
+})();
+let _timerBuscaG;
+document.getElementById('buscaGrupos').addEventListener('input', ()=>{
+  clearTimeout(_timerBuscaG);
+  _timerBuscaG = setTimeout(()=> loadGrupos(0), 300);
+});
+document.getElementById('filtroFilialGrupos').addEventListener('change', ()=> loadGrupos(0));
+document.getElementById('filtroStatusGrupos').addEventListener('change', ()=> loadGrupos(0));
+
+async function loadGrupos(pagina = 0){
+  paginaGruposAtual = pagina;
+  const offset = pagina * PAGE_SIZE_GRUPOS;
+  const wrap = document.getElementById('gruposWrap');
+
+  try{
+    const st = document.getElementById('filtroStatusGrupos').value;
+    const filtroVisual = (st === 'pendente' || st === 'processado');
+    const params = new URLSearchParams(filtroVisual ? { limit: 1000, offset: 0 } : { limit: PAGE_SIZE_GRUPOS, offset });
+    const b = document.getElementById('buscaGrupos').value.trim();
+    const fi = document.getElementById('filtroFilialGrupos').value;
+    if(b) params.set('busca', b);
+    if(fi) params.set('filial', fi);
+    if(st && !filtroVisual) params.set('status', st);
+    const res = await fetch(`${apiBase()}/pedidos/grupos?${params.toString()}`);
+    const data = await res.json();
+    let grupos = data.grupos || [];
+    let total = data.total || 0;
+    // contagens VISUAIS por pedido: o que já passou por um horário de importação aparece como "importado"
+    grupos.forEach(g => {
+      const jaImp = jaImportadoVisual(g.importado_em);
+      g._pend = jaImp ? 0 : g.pendentes;
+      g._proc = g.processados + (jaImp ? g.pendentes : 0);
+    });
+    if(filtroVisual){
+      grupos = grupos.filter(g => (st === 'pendente' ? g._pend : g._proc) > 0);
+      total = grupos.length;
+      grupos = grupos.slice(offset, offset + PAGE_SIZE_GRUPOS);
+    }
+    document.getElementById('totalGrupos').textContent = `· ${total} pedido(s)`;
+
+    if(!grupos.length){
+      wrap.innerHTML = '<div class="empty-state">Nenhum pedido encontrado.</div>';
+      document.getElementById('paginationGrupos').innerHTML = '';
+      return;
+    }
+
+    wrap.innerHTML = grupos.map(g => {
+      const statusBadges = [
+        g._pend > 0 ? `<span class="badge pendente">na fila</span>` : '',
+        g._proc > 0 ? `<span class="badge processado">importado</span>` : '',
+        g.com_erro > 0 ? `<span class="badge erro">com erro</span>` : '',
+      ].filter(Boolean).join(' ');
+      return `
+        <div class="grupo-card">
+          <div class="grupo-card-topo" data-grupo="${g.grupo_pedido}">
+            <div class="grupo-info">
+              <h4>${g.codigo_pedido ? `<span class="mono" style="color:var(--accent)">${g.codigo_pedido}</span>${g.filial ? ` <span style="color:var(--text-muted);font-weight:400;font-size:12px">· ${filialTexto(g.filial)}</span>` : ''} — ` : ''}${g.cliente}</h4>
+              ${documentosTexto(g) ? `<div class="grupo-meta" style="margin-bottom:2px">🏢 ${escHtml(documentosTexto(g))}</div>` : ''}
+              ${enderecoTexto(g) ? `<div class="grupo-meta" style="margin-bottom:4px">📍 ${escHtml(enderecoTexto(g))}</div>` : ''}
+              <div class="grupo-meta">
+                <span class="chevron" id="chevron-${g.grupo_pedido}">▶</span>
+                enviado em ${g.importado_em ? new Date(g.importado_em + 'Z').toLocaleString('pt-BR') : '—'} · ${g.arquivo_origem || ''} · aba "${g.aba_origem || ''}" · vendedor: ${vendCurto(g.vendedor) || '—'}
+              </div>
+              <div class="grupo-badges">${statusBadges}</div>
+            </div>
+            <div class="grupo-lado-direito">
+              <div class="grupo-valor">R$ ${Number(g.valor_total || 0).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2})}</div>
+              <div class="grupo-itens-count">${g.itens} item(ns)</div>
+            </div>
+          </div>
+          <div class="grupo-acoes">
+            <button class="btn-relatorio" data-grupo="${g.grupo_pedido}" data-cliente="${(g.cliente||'').replace(/"/g,'&quot;')}">📄 Baixar relatório PDF</button>
+            <button class="btn-excluir" data-grupo="${g.grupo_pedido}" data-codigo="${g.codigo_pedido || ''}" data-cliente="${(g.cliente||'').replace(/"/g,'&quot;')}" data-proc="${g.processados}">🗑 Excluir pedido</button>
+          </div>
+          <div class="grupo-itens-expandido" id="itens-${g.grupo_pedido}"></div>
+        </div>
+      `;
+    }).join('');
+
+    // Expandir/recolher itens ao clicar no topo do card
+    wrap.querySelectorAll('.grupo-card-topo').forEach(topo => {
+      topo.addEventListener('click', () => toggleItensGrupo(topo.dataset.grupo));
+    });
+
+    wrap.querySelectorAll('.btn-excluir').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        excluirPedido(btn.dataset.grupo, btn.dataset.codigo, btn.dataset.cliente, Number(btn.dataset.proc), btn);
+      });
+    });
+
+    // Baixar relatório PDF
+    wrap.querySelectorAll('.btn-relatorio').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        baixarRelatorio(btn.dataset.grupo, btn.dataset.cliente, btn);
+      });
+    });
+
+    renderPaginationGrupos(total, pagina);
+  } catch(err){
+    wrap.innerHTML = '<div class="empty-state">Não foi possível carregar as planilhas.</div>';
+  }
+}
+
+async function excluirPedido(grupo, codigo, cliente, processados, btn){
+  let msg = `Excluir o pedido ${codigo || ''} de ${cliente}?\n\nTodos os itens serão removidos. Esta ação não pode ser desfeita.`;
+  if(processados > 0) msg += `\n\nATENÇÃO: ${processados} item(ns) deste pedido já foram confirmados pela LODISA.`;
+  if(!confirm(msg)) return;
+  btn.disabled = true;
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/grupo/${grupo}`, { method: 'DELETE' });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok){ showToast(data.detail || 'Erro ao excluir o pedido', true); btn.disabled = false; return; }
+    showToast(`Pedido excluído (${data.itens_removidos} item(ns))`);
+    atualizarTela();
+  } catch(e){ showToast('Erro ao excluir o pedido', true); btn.disabled = false; }
+}
+
+async function excluirItem(id, status, btn){
+  let msg = `Excluir o item #${id}?\n\nEsta ação não pode ser desfeita.`;
+  if(status === 'processado') msg += '\n\nATENÇÃO: este item já foi confirmado pela LODISA.';
+  if(!confirm(msg)) return;
+  btn.disabled = true;
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/item/${id}`, { method: 'DELETE' });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok){ showToast(data.detail || 'Erro ao excluir o item', true); btn.disabled = false; return; }
+    showToast('Item excluído');
+    atualizarTela();
+  } catch(e){ showToast('Erro ao excluir o item', true); btn.disabled = false; }
+}
+
+async function toggleItensGrupo(grupoPedido){
+  const container = document.getElementById(`itens-${grupoPedido}`);
+  const chevron = document.getElementById(`chevron-${grupoPedido}`);
+  const jaAberto = container.classList.contains('aberto');
+
+  if(jaAberto){
+    container.classList.remove('aberto');
+    chevron.classList.remove('aberto');
+    return;
+  }
+
+  chevron.classList.add('aberto');
+  container.classList.add('aberto');
+
+  if(container.dataset.carregado === 'true') return; // já carregou antes, não busca de novo
+
+  container.innerHTML = '<div style="color:var(--text-muted);font-size:12px;">Carregando itens...</div>';
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/grupo/${grupoPedido}/itens`);
+    const data = await res.json();
+    const itens = data.itens || [];
+
+    container.innerHTML = itens.map(p => `
+      <div class="grupo-item-linha">
+        <span class="produto"><span class="codigo">${p.codigo_produto}</span> — ${p.descricao_produto || ''}</span>
+        <span class="mono">${p.quantidade} un · R$ ${Number(p.valor_final || 0).toFixed(2)}</span>
+      </div>
+    `).join('');
+    container.dataset.carregado = 'true';
+  } catch(err){
+    container.innerHTML = '<div style="color:var(--erro);font-size:12px;">Erro ao carregar itens.</div>';
+  }
+}
+
+async function baixarRelatorio(grupoPedido, nomeCliente, botao){
+  const textoOriginal = botao.textContent;
+  botao.disabled = true;
+  botao.textContent = 'Gerando...';
+
+  try{
+    const res = await fetch(`${apiBase()}/pedidos/grupo/${grupoPedido}/relatorio`);
+    if(!res.ok){
+      showToast('Erro ao gerar o relatório', true);
+      return;
+    }
+    const blob = await res.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio_${nomeCliente.replace(/\s+/g, '_')}_${grupoPedido.slice(0,8)}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(url);
+  } catch(err){
+    showToast('Não foi possível gerar o relatório (conexão com a API).', true);
+  } finally {
+    botao.disabled = false;
+    botao.textContent = textoOriginal;
+  }
+}
+
+function renderPaginationGrupos(total, pagina){
+  const el = document.getElementById('paginationGrupos');
+  if(total === 0){ el.innerHTML = ''; return; }
+
+  const totalPaginas = Math.max(1, Math.ceil(total / PAGE_SIZE_GRUPOS));
+  el.innerHTML = `
+    <span>${total} pedido(s) no total</span>
+    <div class="pages">
+      <button id="btnGruposAnterior" ${pagina === 0 ? 'disabled' : ''}>← Anterior</button>
+      <span>Página ${pagina + 1} de ${totalPaginas}</span>
+      <button id="btnGruposProxima" ${pagina + 1 >= totalPaginas ? 'disabled' : ''}>Próxima →</button>
+    </div>
+  `;
+  document.getElementById('btnGruposAnterior')?.addEventListener('click', ()=> loadGrupos(pagina - 1));
+  document.getElementById('btnGruposProxima')?.addEventListener('click', ()=> loadGrupos(pagina + 1));
+}
+
+// Carrega estado inicial ao abrir a página
+loadStatus();
+loadOrders(0);
+apiBaseInput.addEventListener('change', ()=>{ loadStatus(); loadOrders(0); });
+carregarCondicoes();
+carregarVendedores();
+atualizarAutomatico();
+renderTimer();
+</script>
+</body>
+</html>
